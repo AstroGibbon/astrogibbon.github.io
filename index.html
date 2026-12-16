@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanoStitch: Milky Way panoramas, star stacking and timelapses</title>
+<meta name="description" content="A free, open-source program for Windows, macOS and Linux: stitch Milky Way panoramas up to the zenith, stack stars, finish the image and make timelapses, in one window.">
+<meta property="og:title" content="PanoStitch">
+<meta property="og:description" content="Milky Way panoramas, star stacking, post-processing and timelapses in one free program for Windows, macOS and Linux.">
+<meta property="og:image" content="https://astrogibbon.github.io/images/konice-allsky.jpg">
+<meta property="og:url" content="https://astrogibbon.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1020'/%3E%3Cpath d='M16 5l2.6 7.9L27 16l-8.4 3.1L16 27l-2.6-7.9L5 16l8.4-3.1z' fill='%23f2c46d'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1020;
+    --bg2: #111832;
+    --card: #151d3a;
+    --line: #26305a;
+    --text: #e8ebf5;
+    --muted: #a3abc8;
+    --accent: #f2c46d;
+    --accent-ink: #1b1405;
+    --link: #9cc3ff;
+    --radius: 12px;
+    --wrap: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--link); }
+  a:hover { color: #c8dcff; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 20px; }
+  code { font: 0.9em ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+
+  /* header */
+  header.top { border-bottom: 1px solid var(--line); background: rgba(11,16,32,0.92); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 58px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  nav { display: flex; gap: 20px; flex-wrap: wrap; margin-left: auto; font-size: 15px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding-block: 56px 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .hero figure { margin: 0; }
+  .hero figure img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,0.5); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; text-align: center; }
+
+  .dl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .btn:hover { border-color: var(--muted); color: var(--text); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { background: #f7d48d; color: var(--accent-ink); }
+  .dl-note { width: 100%; font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+
+  /* sections */
+  section { padding-block: 56px; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 12px; line-height: 1.2; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .intro { color: var(--muted); max-width: 46em; margin: 0 0 32px; }
+
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .tool img { border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; object-fit: cover; object-position: top; width: 100%; }
+  .tool .body { padding: 18px 20px 22px; }
+  .tool p { margin: 0; color: var(--muted); font-size: 16px; }
+  .tool .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .tool.wide { grid-column: 1 / -1; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+  .fact { border-left: 2px solid var(--accent); padding: 2px 0 2px 14px; }
+  .fact b { display: block; }
+  .fact span { color: var(--muted); font-size: 15px; }
+
+  .story { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+  .story p { margin: 0 0 14px; }
+  .story blockquote { margin: 0; padding: 18px 22px; border-radius: var(--radius); background: var(--bg2); border: 1px solid var(--line); font-size: 18px; }
+
+  .os { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .os > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .os p, .os li { color: var(--muted); font-size: 15.5px; }
+  .os p { margin: 0 0 10px; }
+  .os ol { margin: 0 0 10px; padding-left: 20px; }
+  .os strong { color: var(--text); font-weight: 600; }
+
+  .langs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .two p { color: var(--muted); margin: 0 0 12px; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .story, .two { grid-template-columns: 1fr; gap: 32px; }
+    .hero figure { max-width: 380px; margin-inline: auto; }
+    .tools, .os { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    nav { margin-left: 0; gap: 16px; }
+    header.top .wrap { padding-block: 10px; gap: 8px 24px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .facts { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#151d3a"/><path d="M16 5l2.6 7.9L27 16l-8.4 3.1L16 27l-2.6-7.9L5 16l8.4-3.1z" fill="#f2c46d"/></svg>
+      PanoStitch
+    </a>
+    <nav aria-label="Sections">
+      <a href="#tools">What it does</a>
+      <a href="#download">Download</a>
+      <a href="#manual">Manual</a>
+      <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Milky Way panoramas, star stacking and timelapses in one program</h1>
+        <p class="lead">Free and open source, for Windows, macOS and Linux. Simple when it works, and when it doesn't, it shows you what happened and lets you fix it.</p>
+        <div class="dl" id="hero-dl">
+          <a class="btn primary" id="dl-main" href="https://github.com/AstroGibbon363/panostitch/releases/latest">Download</a>
+          <a class="btn" href="#tools">See what it does</a>
+          <p class="dl-note" id="dl-note">Latest version for Windows, macOS (Apple Silicon and Intel) and Linux.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="images/konice-allsky.jpg" width="1200" height="1172" alt="All-sky night panorama in the tunnel view: the Milky Way in the middle, trees around the horizon and the meadow at the edge">
+        <figcaption>120 frames near Konice, Czech Republic, stitched from the horizon to the zenith.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Four tools, one window</h2>
+      <p class="intro">Panorama, star stacking, post-processing and timelapse, each in its own tab. A switch picks <strong>☀ Day</strong> for ordinary landscape photos or <strong>★ Night</strong> for the full set of night-sky tools, so you only see what you need.</p>
+
+      <div class="tools">
+        <article class="tool">
+          <img src="images/screen-panorama.jpg" width="1600" height="900" loading="lazy" alt="The Panorama tab: an all-sky night panorama in the tunnel view, with the projection, compose and stretch controls">
+          <div class="body">
+            <span class="tag">Panorama</span>
+            <h3>Stitch photos into a panorama</h3>
+            <p>Joins overlapping photos into a panorama or mosaic, from day landscapes to Milky Way panoramas up to the zenith. Reads JPEG, TIFF, PNG, camera RAW, FITS and XISF.</p>
+          </div>
+        </article>
+        <article class="tool">
+          <img src="images/screen-stacking.jpg" width="1600" height="900" loading="lazy" alt="The Star stacking tab: a stacked Milky Way, the input groups on the left and the post-processing on the right">
+          <div class="body">
+            <span class="tag">Star stacking</span>
+            <h3>Stack the sky, keep the landscape sharp</h3>
+            <p>Aligns and stacks star images, or makes star trails. Darks, flats and bias are supported, and the sky and the landscape are handled separately.</p>
+          </div>
+        </article>
+        <article class="tool">
+          <img src="images/screen-post-processing.jpg" width="1600" height="900" loading="lazy" alt="The Post-processing tab: turn and crop, white balance and light sliders, the image and the save options">
+          <div class="body">
+            <span class="tag">Post-processing</span>
+            <h3>Finish the image</h3>
+            <p>Crop, stretch, white balance, curves, colour and noise for a panorama, a stack or any photo, then save at the size you need.</p>
+          </div>
+        </article>
+        <article class="tool">
+          <img src="images/screen-welcome.jpg" width="1700" height="1028" loading="lazy" alt="The welcome window: language and the choice between day photos and the night sky">
+          <div class="body">
+            <span class="tag">First start</span>
+            <h3>Day photos or the night sky</h3>
+            <p>Pick your language and what you shoot. Day shows the tools for landscapes; Night adds everything for the stars. You can switch any time.</p>
+          </div>
+        </article>
+        <article class="tool wide">
+          <div class="body">
+            <span class="tag">Timelapse</span>
+            <h3>Turn a sequence into a video</h3>
+            <p>Makes a video from a series of frames, with deflicker against flickering light and a gentle camera move. MP4 and WebM need ffmpeg; animated GIF and numbered images work without it.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>Free and open source</b><span>GPL-3.0, no account, no ads</span></div>
+        <div class="fact"><b>Windows, macOS, Linux</b><span>One small program, nothing to install</span></div>
+        <div class="fact"><b>Six languages</b><span>English, Czech, German, Spanish, French, Polish</span></div>
+        <div class="fact"><b>Your photos stay yours</b><span>It never connects to the internet</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap story">
+      <div>
+        <h2>Why it exists</h2>
+        <blockquote>One program, on every platform, simple to use, that lets you fix the problem and explains what happens behind the scenes.</blockquote>
+      </div>
+      <div>
+        <p>I started with astrophotography in 2021. Microsoft Image Composite Editor and Sequator were lovely: when they worked, everything was simple. When they didn't, there was nothing to adjust. They are black boxes.</p>
+        <p>Hugin and PTGui didn't replace them for me either. Spending hours stitching a night panorama by hand is not what I want to do after a night out.</p>
+        <p>PanoStitch is the program I wanted instead: panoramas, stacking, finishing and timelapses together, with the settings in plain sight and a manual that explains each step.</p>
+        <p>— AstroGibbon</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download and first start</h2>
+      <p class="intro">Unzip the download and start the program; there's nothing to install. The downloads are not signed yet, so your system will warn you the first time. Here is how to get past that.</p>
+      <div class="os">
+        <div>
+          <h3>Windows</h3>
+          <p>Unzip, then double-click <code>panostitch.exe</code>.</p>
+          <p>If <strong>“Windows protected your PC”</strong> appears, click <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+          <p>On Windows 11 with <strong>Smart App Control</strong> switched on, unsigned programs are blocked with no way past it. Signed downloads are being worked on.</p>
+        </div>
+        <div>
+          <h3>macOS</h3>
+          <p>Unzip and open <code>PanoStitch.app</code>. It runs on Apple Silicon and Intel Macs.</p>
+          <p>The first time, macOS refuses to open it. Open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. On macOS 14 and older, right-click the app and choose <strong>Open</strong>.</p>
+          <p>Or run <code>xattr -dr com.apple.quarantine</code> on the unzipped folder in Terminal.</p>
+        </div>
+        <div>
+          <h3>Linux</h3>
+          <p>Unzip and run <code>panostitch</code> (if needed, <code>chmod +x panostitch</code> first).</p>
+          <p>File dialogs use zenity, kdialog or yad if one is installed; without them, type paths into the path box.</p>
+          <p>Camera RAW files are read by the built-in decoder; no extra packages are needed.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px"><a class="btn primary" id="dl-bottom" href="https://github.com/AstroGibbon363/panostitch/releases/latest">All downloads</a></p>
+    </div>
+  </section>
+
+  <section id="manual">
+    <div class="wrap two">
+      <div>
+        <h2>Manual</h2>
+        <p>The whole manual is inside the program, too: <strong>F1</strong> opens the chapter for the tab you are in. It covers each step, the projections, tips for good night panoramas, RAW and FITS files, and troubleshooting.</p>
+        <div class="langs">
+          <a class="btn" href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/docs/manual_en.md" hreflang="en">English</a>
+          <a class="btn" href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/docs/manual_cs.md" hreflang="cs">Česky</a>
+          <a class="btn" href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/docs/manual_de.md" hreflang="de">Deutsch</a>
+          <a class="btn" href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/docs/manual_es.md" hreflang="es">Español</a>
+          <a class="btn" href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/docs/manual_fr.md" hreflang="fr">Français</a>
+          <a class="btn" href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/docs/manual_pl.md" hreflang="pl">Polski</a>
+        </div>
+      </div>
+      <div>
+        <h2>Questions, bugs, ideas</h2>
+        <p>Open an issue on <a href="https://github.com/AstroGibbon363/panostitch/issues">GitHub</a>. A sample of the photos that went wrong helps a lot.</p>
+        <p>What changed in each version is in the <a href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/CHANGELOG.md">changelog</a>. The source code and how to build it are on <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>.</p>
+        <h3 style="margin-top:24px">Privacy</h3>
+        <p>PanoStitch never connects to the internet: no accounts, no tracking, nothing is sent anywhere. This website uses no cookies and no analytics. It is hosted by GitHub Pages, and the download button asks GitHub for the latest version.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PanoStitch is free software under the GNU GPL, version 3 or later.</span>
+    <span>© 2026 AstroGibbon · <a href="https://github.com/AstroGibbon">github.com/AstroGibbon</a></span>
+  </div>
+</footer>
+
+<script>
+// Point the download button at the file for the visitor's system.
+// Without JavaScript, or if GitHub doesn't answer, it stays a link to the releases page.
+(function () {
+  var ua = navigator.userAgent, os = null, label = null;
+  if (/Windows/i.test(ua)) { os = "windows"; label = "Windows"; }
+  else if (/Mac OS X|Macintosh/i.test(ua) && !/iPhone|iPad/i.test(ua)) { os = "macos"; label = "macOS"; }
+  else if (/Linux/i.test(ua) && !/Android/i.test(ua)) { os = "linux"; label = "Linux"; }
+  fetch("https://api.github.com/repos/AstroGibbon363/panostitch/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (rel) {
+      var v = rel.tag_name || "";
+      var note = document.getElementById("dl-note");
+      var main = document.getElementById("dl-main");
+      var asset = os && (rel.assets || []).filter(function (a) { return a.name.indexOf("-" + os) !== -1; })[0];
+      if (asset) {
+        main.href = asset.browser_download_url;
+        main.textContent = "Download " + v + " for " + label;
+        var mb = Math.round(asset.size / 1048576);
+        note.innerHTML = mb + " MB zip · <a href=\"" + rel.html_url + "\">other systems and what's new</a>";
+      } else if (v) {
+        main.textContent = "Download " + v;
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

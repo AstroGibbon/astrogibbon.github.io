@@ -47,7 +47,8 @@ T["en"] = dict(
     first_tag="First start", first_h3="Day photos or the night sky",
     first_p="Pick your language and what you shoot. Day photos shows the tools for landscapes; Night sky adds everything for the stars. You can switch any time.",
     tl_tag="Timelapse", tl_h3="Turn a sequence into a video",
-    tl_p="Makes a video from a series of frames, with deflicker against flickering light and a gentle camera move. MP4 and WebM need ffmpeg; animated GIF and numbered images work without it.",
+    tl_alt="The Timelapse tab: 48 all-sky fisheye frames, the list of frames and the look on the left, the deflicker and video settings on the right",
+    tl_p="Makes a video from a series of frames, with deflicker against flickering light and a gentle camera move. MP4 and WebM need ffmpeg; animated GIF and numbered images work without it. The light and colour can be adjusted for the whole frame, or for the sky and the foreground separately.",
     fact1_b="Free and open source", fact1_s="GPL-3.0, no account, no ads",
     fact2_s="One small program, nothing to install",
     fact3_b="Six languages", fact3_s="English, Czech, German, Spanish, French, Polish",
@@ -118,7 +119,8 @@ T["cs"] = dict(
     first_tag="První spuštění", first_h3="Denní fotky, nebo noční obloha",
     first_p="Vyberte jazyk a to, co fotíte. Denní fotky ukážou nástroje na krajinu, Noční obloha přidá vše pro hvězdy. Přepnout můžete kdykoli.",
     tl_tag="Timelapse", tl_h3="Video ze série snímků",
-    tl_p="Vytvoří video ze série snímků, s odstraněním blikání světla (deflicker) a jemným pohybem kamery. MP4 a WebM potřebují ffmpeg; animovaný GIF a číslované obrázky fungují i bez něj.",
+    tl_alt="Karta Timelapse: 48 celooblohových snímků rybím okem, vlevo seznam snímků a vzhled, vpravo deflicker a nastavení videa",
+    tl_p="Vytvoří video ze série snímků, s odstraněním blikání světla (deflicker) a jemným pohybem kamery. MP4 a WebM potřebují ffmpeg; animovaný GIF a číslované obrázky fungují i bez něj. Světlo a barvy upravíte pro celý snímek, nebo zvlášť pro oblohu a popředí.",
     fact1_b="Zdarma a open source", fact1_s="GPL-3.0, bez účtu, bez reklam",
     fact2_s="Jeden malý program, nic se neinstaluje",
     fact3_b="Šest jazyků", fact3_s="Angličtina, čeština, němčina, španělština, francouzština, polština",
@@ -189,7 +191,8 @@ T["de"] = dict(
     first_tag="Erster Start", first_h3="Tagesfotos oder Nachthimmel",
     first_p="Wählen Sie die Sprache und was Sie fotografieren. Tagesfotos zeigt die Werkzeuge für Landschaften, Nachthimmel fügt alles für die Sterne hinzu. Umschalten können Sie jederzeit.",
     tl_tag="Zeitraffer", tl_h3="Aus einer Bildserie wird ein Video",
-    tl_p="Macht aus einer Bildserie ein Video, mit Deflicker gegen flackerndes Licht und einer sanften Kamerafahrt. MP4 und WebM brauchen ffmpeg; animierte GIFs und nummerierte Einzelbilder gehen auch ohne.",
+    tl_alt="Der Tab Zeitraffer: 48 Fisheye-Aufnahmen des ganzen Himmels, links die Bildliste und die Bildanpassungen, rechts Deflicker und Videoeinstellungen",
+    tl_p="Macht aus einer Bildserie ein Video, mit Deflicker gegen flackerndes Licht und einer sanften Kamerafahrt. MP4 und WebM brauchen ffmpeg; animierte GIFs und nummerierte Einzelbilder gehen auch ohne. Licht und Farbe lassen sich für das ganze Bild oder getrennt für Himmel und Vordergrund anpassen.",
     fact1_b="Kostenlos und Open Source", fact1_s="GPL-3.0, kein Konto, keine Werbung",
     fact2_s="Ein kleines Programm, keine Installation",
     fact3_b="Sechs Sprachen", fact3_s="Englisch, Tschechisch, Deutsch, Spanisch, Französisch, Polnisch",
@@ -260,7 +263,8 @@ T["es"] = dict(
     first_tag="Primer inicio", first_h3="Fotos de día o cielo nocturno",
     first_p="Elija el idioma y lo que fotografía. Fotos de día muestra las herramientas de paisaje; Cielo nocturno añade todo lo necesario para las estrellas. Puede cambiarlo cuando quiera.",
     tl_tag="Timelapse", tl_h3="De una secuencia a un vídeo",
-    tl_p="Crea un vídeo a partir de una serie de tomas, con deflicker contra el parpadeo de la luz y un suave movimiento de cámara. MP4 y WebM necesitan ffmpeg; el GIF animado y las imágenes numeradas funcionan sin él.",
+    tl_alt="La pestaña Timelapse: 48 tomas de ojo de pez de todo el cielo, a la izquierda la lista de tomas y el aspecto, a la derecha el deflicker y los ajustes del vídeo",
+    tl_p="Crea un vídeo a partir de una serie de tomas, con deflicker contra el parpadeo de la luz y un suave movimiento de cámara. MP4 y WebM necesitan ffmpeg; el GIF animado y las imágenes numeradas funcionan sin él. La luz y el color se ajustan para toda la imagen o por separado para el cielo y el primer plano.",
     fact1_b="Gratuito y de código abierto", fact1_s="GPL-3.0, sin cuenta, sin anuncios",
     fact2_s="Un programa pequeño, sin instalación",
     fact3_b="Seis idiomas", fact3_s="Inglés, checo, alemán, español, francés y polaco",
@@ -331,7 +335,8 @@ T["fr"] = dict(
     first_tag="Premier démarrage", first_h3="Photos de jour ou ciel nocturne",
     first_p="Choisissez la langue et ce que vous photographiez. Photos de jour affiche les outils pour le paysage, Ciel nocturne ajoute tout ce qu'il faut pour les étoiles. Vous pouvez changer à tout moment.",
     tl_tag="Timelapse", tl_h3="D'une série d'images à une vidéo",
-    tl_p="Crée une vidéo à partir d'une série d'images, avec un deflicker contre le scintillement de la lumière et un léger mouvement de caméra. MP4 et WebM nécessitent ffmpeg ; le GIF animé et les images numérotées fonctionnent sans.",
+    tl_alt="L'onglet Timelapse : 48 images fisheye du ciel entier, à gauche la liste des images et le rendu, à droite le deflicker et les réglages vidéo",
+    tl_p="Crée une vidéo à partir d'une série d'images, avec un deflicker contre le scintillement de la lumière et un léger mouvement de caméra. MP4 et WebM nécessitent ffmpeg ; le GIF animé et les images numérotées fonctionnent sans. La lumière et la couleur se règlent pour toute l'image, ou séparément pour le ciel et le premier plan.",
     fact1_b="Gratuit et libre", fact1_s="GPL-3.0, sans compte, sans publicité",
     fact2_s="Un petit logiciel, rien à installer",
     fact3_b="Six langues", fact3_s="Anglais, tchèque, allemand, espagnol, français, polonais",
@@ -402,7 +407,8 @@ T["pl"] = dict(
     first_tag="Pierwsze uruchomienie", first_h3="Zdjęcia dzienne czy nocne niebo",
     first_p="Wybierz język i to, co fotografujesz. Zdjęcia dzienne pokazują narzędzia do krajobrazu, Nocne niebo dodaje wszystko do gwiazd. Możesz to zmienić w każdej chwili.",
     tl_tag="Timelapse", tl_h3="Film z serii zdjęć",
-    tl_p="Tworzy film z serii zdjęć, z deflickerem przeciw migotaniu światła i łagodnym ruchem kamery. MP4 i WebM wymagają ffmpeg; animowany GIF i numerowane obrazy działają bez niego.",
+    tl_alt="Karta Timelapse: 48 zdjęć całego nieba z rybiego oka, po lewej lista zdjęć i wygląd, po prawej deflicker i ustawienia filmu",
+    tl_p="Tworzy film z serii zdjęć, z deflickerem przeciw migotaniu światła i łagodnym ruchem kamery. MP4 i WebM wymagają ffmpeg; animowany GIF i numerowane obrazy działają bez niego. Światło i kolor można ustawić dla całego kadru albo osobno dla nieba i pierwszego planu.",
     fact1_b="Darmowy i open source", fact1_s="GPL-3.0, bez konta, bez reklam",
     fact2_s="Jeden mały program, nic do instalowania",
     fact3_b="Sześć języków", fact3_s="Angielski, czeski, niemiecki, hiszpański, francuski, polski",
@@ -501,7 +507,7 @@ def build(lang):
         js=json.dumps(t["js"], ensure_ascii=False),
     )
     # Texts that go into attributes must not break out of the quotes.
-    for k in ("title", "meta_desc", "og_desc", "hero_alt", "pano_alt", "stack_alt", "post_alt", "first_alt"):
+    for k in ("title", "meta_desc", "og_desc", "hero_alt", "pano_alt", "stack_alt", "post_alt", "first_alt", "tl_alt"):
         values[k] = html.escape(values[k], quote=True)
     out = open(os.path.join(os.path.dirname(__file__), "template.html"), encoding="utf-8").read()
     for k, v in values.items():

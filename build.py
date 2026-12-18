@@ -88,8 +88,10 @@ T["en"] = dict(
     privacy_h3="Privacy",
     privacy_p="PanoStitch never connects to the internet: no accounts, no tracking, nothing is sent anywhere. This website uses no cookies and no analytics. It is hosted by GitHub Pages, and the download button asks GitHub for the latest version.",
     foot="PanoStitch is free software under the GNU GPL, version 3 or later.",
+    btn_nightly='Nightly build', nightly_p='Nightly builds are made from the newest code after every change that passes the tests: the newest features and fixes first, but nobody has tried them by hand yet. For everyday use, take the stable release.',
     js=dict(dl="Download {v} for {os}", dlv="Download {v}",
-            note="{mb} MB zip · <a href=\"{url}\">other systems and what's new</a>"),
+            note="Stable release · {mb} MB zip · <a href=\"{url}\">other systems and what's new</a>",
+            nightly="Nightly build for {os}", nightly_note="Nightly build: newest code, built {date}; less tested · <a href=\"{url}\">all systems</a>"),
 )
 
 T["cs"] = dict(
@@ -160,8 +162,10 @@ T["cs"] = dict(
     privacy_h3="Soukromí",
     privacy_p="PanoStitch se nikdy nepřipojuje k internetu: žádné účty, žádné sledování, nic se nikam neposílá. Tento web nepoužívá cookies ani analytiku. Hostuje ho GitHub Pages a tlačítko pro stažení se GitHubu ptá na nejnovější verzi.",
     foot="PanoStitch je svobodný software pod licencí GNU GPL verze 3 nebo novější.",
+    btn_nightly='Noční verze', nightly_p='Noční verze vzniká z nejnovějšího kódu po každé změně, která projde testy: novinky a opravy jsou v ní hned, ale ještě je nikdo nevyzkoušel ručně. Na běžnou práci si stáhněte stabilní verzi.',
     js=dict(dl="Stáhnout {v} pro {os}", dlv="Stáhnout {v}",
-            note="ZIP, {mb} MB · <a href=\"{url}\">další systémy a novinky</a>"),
+            note="Stabilní verze · ZIP, {mb} MB · <a href=\"{url}\">další systémy a novinky</a>",
+            nightly="Noční verze pro {os}", nightly_note="Noční verze: nejnovější kód, sestavená {date}; méně vyzkoušená · <a href=\"{url}\">všechny systémy</a>"),
 )
 
 T["de"] = dict(
@@ -232,8 +236,10 @@ T["de"] = dict(
     privacy_h3="Datenschutz",
     privacy_p="PanoStitch verbindet sich nie mit dem Internet: kein Konto, kein Tracking, nichts wird irgendwohin gesendet. Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Sie wird von GitHub Pages bereitgestellt, und der Download-Knopf fragt bei GitHub nach der neuesten Version.",
     foot="PanoStitch ist freie Software unter der GNU GPL, Version 3 oder neuer.",
+    btn_nightly='Nightly-Build', nightly_p='Nightly-Builds entstehen aus dem neuesten Code nach jeder Änderung, die die Tests besteht: die neuesten Funktionen und Korrekturen zuerst, aber noch von niemandem von Hand ausprobiert. Für die tägliche Arbeit nehmen Sie die stabile Version.',
     js=dict(dl="{v} für {os} herunterladen", dlv="{v} herunterladen",
-            note="ZIP, {mb} MB · <a href=\"{url}\">andere Systeme und Neuigkeiten</a>"),
+            note="Stabile Version · ZIP, {mb} MB · <a href=\"{url}\">andere Systeme und Neuigkeiten</a>",
+            nightly="Nightly-Build für {os}", nightly_note="Nightly-Build: neuester Code, erstellt am {date}; weniger getestet · <a href=\"{url}\">alle Systeme</a>"),
 )
 
 T["es"] = dict(
@@ -304,8 +310,10 @@ T["es"] = dict(
     privacy_h3="Privacidad",
     privacy_p="PanoStitch nunca se conecta a internet: sin cuentas, sin seguimiento, no se envía nada a ninguna parte. Este sitio no usa cookies ni analítica. Lo aloja GitHub Pages, y el botón de descarga consulta a GitHub cuál es la última versión.",
     foot="PanoStitch es software libre bajo la GNU GPL, versión 3 o posterior.",
+    btn_nightly='Versión nightly', nightly_p='Las versiones nightly se generan con el código más reciente tras cada cambio que pasa las pruebas: las novedades y correcciones llegan antes, pero nadie las ha probado a mano todavía. Para el uso diario, descargue la versión estable.',
     js=dict(dl="Descargar {v} para {os}", dlv="Descargar {v}",
-            note="ZIP de {mb} MB · <a href=\"{url}\">otros sistemas y novedades</a>"),
+            note="Versión estable · ZIP de {mb} MB · <a href=\"{url}\">otros sistemas y novedades</a>",
+            nightly="Versión nightly para {os}", nightly_note="Versión nightly: el código más reciente, generada el {date}; menos probada · <a href=\"{url}\">todos los sistemas</a>"),
 )
 
 T["fr"] = dict(
@@ -376,8 +384,10 @@ T["fr"] = dict(
     privacy_h3="Confidentialité",
     privacy_p="PanoStitch ne se connecte jamais à Internet : pas de compte, pas de pistage, rien n'est envoyé nulle part. Ce site n'utilise ni cookies ni outils de statistiques. Il est hébergé par GitHub Pages, et le bouton de téléchargement demande à GitHub la dernière version.",
     foot="PanoStitch est un logiciel libre sous licence GNU GPL, version 3 ou ultérieure.",
+    btn_nightly='Version nightly', nightly_p="Les versions nightly sont construites à partir du code le plus récent après chaque modification qui passe les tests : les nouveautés et corrections arrivent d'abord là, mais personne ne les a encore essayées à la main. Pour un usage courant, prenez la version stable.",
     js=dict(dl="Télécharger {v} pour {os}", dlv="Télécharger {v}",
-            note="ZIP de {mb} Mo · <a href=\"{url}\">autres systèmes et nouveautés</a>"),
+            note="Version stable · ZIP de {mb} Mo · <a href=\"{url}\">autres systèmes et nouveautés</a>",
+            nightly="Version nightly pour {os}", nightly_note="Version nightly : le code le plus récent, construite le {date} ; moins testée · <a href=\"{url}\">tous les systèmes</a>"),
 )
 
 T["pl"] = dict(
@@ -448,8 +458,10 @@ T["pl"] = dict(
     privacy_h3="Prywatność",
     privacy_p="PanoStitch nigdy nie łączy się z internetem: bez kont, bez śledzenia, nic nie jest nigdzie wysyłane. Ta strona nie używa plików cookie ani analityki. Hostuje ją GitHub Pages, a przycisk pobierania pyta GitHub o najnowszą wersję.",
     foot="PanoStitch to wolne oprogramowanie na licencji GNU GPL w wersji 3 lub nowszej.",
+    btn_nightly='Wersja nightly', nightly_p='Wersje nightly powstają z najnowszego kodu po każdej zmianie, która przejdzie testy: nowości i poprawki trafiają tam najpierw, ale nikt ich jeszcze nie sprawdził ręcznie. Do codziennej pracy pobierz wersję stabilną.',
     js=dict(dl="Pobierz {v} dla {os}", dlv="Pobierz {v}",
-            note="ZIP, {mb} MB · <a href=\"{url}\">inne systemy i nowości</a>"),
+            note="Wersja stabilna · ZIP, {mb} MB · <a href=\"{url}\">inne systemy i nowości</a>",
+            nightly="Wersja nightly dla {os}", nightly_note="Wersja nightly: najnowszy kod, zbudowana {date}; mniej przetestowana · <a href=\"{url}\">wszystkie systemy</a>"),
 )
 
 # On the English page only: send a first-time visitor whose browser asks for

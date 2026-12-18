@@ -46,9 +46,13 @@
         <h1>{{h1}}</h1>
         <p class="lead">{{lead}}</p>
         <div class="dl">
-          <a class="btn primary" id="dl-main" href="https://github.com/AstroGibbon363/panostitch/releases/latest">{{btn_download}}</a>
+          <div class="dl-pick">
+            <a class="btn primary" id="dl-main" href="https://github.com/AstroGibbon363/panostitch/releases/latest">{{btn_download}}</a>
+            <p class="dl-note" id="dl-note">{{dl_note}}</p>
+            <a class="btn" id="dl-nightly" href="https://github.com/AstroGibbon363/panostitch/releases/tag/nightly" hidden>{{btn_nightly}}</a>
+            <p class="dl-note" id="dl-nightly-note" hidden></p>
+          </div>
           <a class="btn" href="#tools">{{btn_see}}</a>
-          <p class="dl-note" id="dl-note">{{dl_note}}</p>
         </div>
       </div>
       <figure>
@@ -146,7 +150,9 @@
 {{linux}}
         </div>
       </div>
-      <p class="all-dl"><a class="btn primary" href="https://github.com/AstroGibbon363/panostitch/releases/latest">{{btn_all}}</a></p>
+      <p class="all-dl"><a class="btn primary" href="https://github.com/AstroGibbon363/panostitch/releases/latest">{{btn_all}}</a>
+        <a class="btn" href="https://github.com/AstroGibbon363/panostitch/releases/tag/nightly">{{btn_nightly}}</a></p>
+      <p class="intro">{{nightly_p}}</p>
     </div>
   </section>
 
@@ -181,30 +187,42 @@
 document.querySelectorAll(".langs-top a").forEach(function (a) {
   a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
 });
-// Point the download button at the file for the visitor's system.
-// Without JavaScript, or if GitHub doesn't answer, it stays a link to the releases page.
+// Point the download buttons at the files for the visitor's system: the
+// stable release on top, the nightly build under it. Without JavaScript, or
+// if GitHub doesn't answer, the first stays a link to the releases page.
 (function () {
   var T = {{js}};
   var ua = navigator.userAgent, os = null, label = null;
   if (/Windows/i.test(ua)) { os = "windows"; label = "Windows"; }
   else if (/Mac OS X|Macintosh/i.test(ua) && !/iPhone|iPad/i.test(ua)) { os = "macos"; label = "macOS"; }
   else if (/Linux/i.test(ua) && !/Android/i.test(ua)) { os = "linux"; label = "Linux"; }
-  fetch("https://api.github.com/repos/AstroGibbon363/panostitch/releases/latest")
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (rel) {
-      var v = rel.tag_name || "";
-      var main = document.getElementById("dl-main");
-      var asset = os && (rel.assets || []).filter(function (a) { return a.name.indexOf("-" + os) !== -1; })[0];
-      if (asset) {
-        main.href = asset.browser_download_url;
-        main.textContent = T.dl.replace("{v}", v).replace("{os}", label);
-        document.getElementById("dl-note").innerHTML = T.note
-          .replace("{mb}", Math.round(asset.size / 1048576)).replace("{url}", rel.html_url);
-      } else if (v) {
-        main.textContent = T.dlv.replace("{v}", v);
-      }
-    })
-    .catch(function () {});
+  var api = "https://api.github.com/repos/AstroGibbon363/panostitch/releases/";
+  var get = function (u) { return fetch(api + u).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); };
+  var mine = function (rel) { return os && (rel.assets || []).filter(function (a) { return a.name.indexOf("-" + os) !== -1; })[0]; };
+  get("latest").then(function (rel) {
+    var v = rel.tag_name || "";
+    var main = document.getElementById("dl-main"), asset = mine(rel);
+    if (asset) {
+      main.href = asset.browser_download_url;
+      main.textContent = T.dl.replace("{v}", v).replace("{os}", label);
+      document.getElementById("dl-note").innerHTML = T.note
+        .replace("{mb}", Math.round(asset.size / 1048576)).replace("{url}", rel.html_url);
+    } else if (v) {
+      main.textContent = T.dlv.replace("{v}", v);
+    }
+  }).catch(function () {});
+  get("tags/nightly").then(function (rel) {
+    var btn = document.getElementById("dl-nightly"), note = document.getElementById("dl-nightly-note");
+    var asset = mine(rel), when = asset ? asset.updated_at : rel.published_at;
+    var date = when ? new Date(when).toLocaleDateString(document.documentElement.lang) : "";
+    if (asset) {
+      btn.href = asset.browser_download_url;
+      btn.textContent = T.nightly.replace("{os}", label);
+    }
+    note.innerHTML = T.nightly_note.replace("{date}", date).replace("{url}", rel.html_url);
+    btn.hidden = false;
+    note.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>

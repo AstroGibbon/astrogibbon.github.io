@@ -15,6 +15,8 @@ REPO = "https://github.com/AstroGibbon363/panostitch"
 TAG = "v0.4.7"
 # The test version the "New in v0.5" section and the FAQ point to.
 BETA = "v0.5.0-beta1"
+# True until the beta's release page exists: link the list of releases instead.
+BETA_LIST = True
 
 LANGS = ["en", "cs", "de", "es", "fr", "pl"]
 NAMES = {"en": "English", "cs": "Česky", "de": "Deutsch", "es": "Español", "fr": "Français", "pl": "Polski"}
@@ -767,7 +769,7 @@ def faq_html(pairs, indent="      "):
 
 def build(lang):
     t = dict(T[lang])
-    links = dict(gh=REPO, issues=REPO + "/issues", beta=f"{REPO}/releases/tag/{BETA}", changes=f"{REPO}/blob/{TAG}/CHANGELOG.md", wiki=REPO + "/wiki/FAQ")
+    links = dict(gh=REPO, issues=REPO + "/issues", beta=f"{REPO}/releases" if BETA_LIST else f"{REPO}/releases/tag/{BETA}", changes=f"{REPO}/blob/{TAG}/CHANGELOG.md", wiki=REPO + "/wiki/FAQ")
     for k, v in t.items():
         if k in ("faq", "new"):
             continue  # pairs of plain HTML, no links to fill in

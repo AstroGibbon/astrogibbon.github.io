@@ -46,8 +46,10 @@
     </a>
     <nav aria-label="Sections">
       <a href="#tools">What it does</a>
+      <a href="#new">New</a>
       <a href="#download">Download</a>
       <a href="#manual">Manual</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>
     </nav>
     <nav class="langs-top" aria-label="Language">
@@ -141,6 +143,47 @@
     </div>
   </section>
 
+  <section id="new">
+    <div class="wrap">
+      <h2>New in v0.5</h2>
+      <p class="intro">v0.5 is being tested now: try the <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">v0.5.0-beta1 test version</a> and report what goes wrong on <a href="https://github.com/AstroGibbon363/panostitch/issues">GitHub</a>. v0.4.7 stays the stable release until v0.5.0 is out.</p>
+      <div class="news">
+        <div class="new">
+          <h3>A simpler window</h3>
+          <p><strong>☀ Day / ★ Night</strong> at the top right: Day hides the tools for the night sky. Rarely needed settings wait under <strong>Advanced ▸</strong>, and a welcome window and a short tour of each tab help at the start.</p>
+        </div>
+        <div class="new">
+          <h3>Red night</h3>
+          <p>Everything on screen in red on black, the pictures too, so your eyes stay used to the dark when you work outside at night. Also 8 accent colours, and a choice of colours for the marks (the horizon line, the stars, the grid).</p>
+        </div>
+        <div class="new">
+          <h3>Satellite trails and hot pixels</h3>
+          <p>In a panorama, <strong>Find trails</strong> finds the trails of satellites, aircraft and meteors and paints them over with the sky beside them, or takes the place from another photo with the real stars. Hot pixels are taken out, in panoramas and in stacks without darks.</p>
+        </div>
+        <div class="new">
+          <h3>Sky grid with constellations</h3>
+          <p>Over the panorama: the RA / Dec grid, an altitude / azimuth grid with the compass, the constellation lines, names and borders, and the names of bright stars and deep-sky objects.</p>
+        </div>
+        <div class="new">
+          <h3>New tools for finishing</h3>
+          <p><strong>Texture</strong>, <strong>Clarity</strong> and <strong>Dehaze</strong>; a sky / foreground mask that works like a layer mask, with three more masks of your own; a mode for circular fisheyes.</p>
+        </div>
+        <div class="new">
+          <h3>An even panorama</h3>
+          <p>Exposure and white balance of each photo before stitching (<strong>Pre-edit photos</strong>), and <strong>Even out</strong> evens a day panorama's brightness and colour by itself after matching. A smaller panorama is less noisy, too.</p>
+        </div>
+        <div class="new">
+          <h3>Filters and narrowband</h3>
+          <p>For mono cameras: lights through L, R, G, B, Hα, OIII and SII are stacked filter by filter and combined in the SHO, HOO, LRGB and other palettes.</p>
+        </div>
+        <div class="new">
+          <h3>Faster, and from a terminal</h3>
+          <p>Star stacking and saving a panorama are about twice as fast, and a loaded panorama takes a third less memory. <code>panocli</code> does what each tab does without the window.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="why">
     <div class="wrap story">
       <div>
@@ -206,6 +249,55 @@
         <p>What changed in each version is in the <a href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/CHANGELOG.md">changelog</a>. The source code and how to build it are on <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>.</p>
         <h3 class="privacy">Privacy</h3>
         <p>PanoStitch never connects to the internet: no accounts, no tracking, nothing is sent anywhere. This website uses no cookies and no analytics. It is hosted by GitHub Pages, and the download button asks GitHub for the latest version.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <p class="intro">Click a question for the answer. The answers are for v0.5 (now in the <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">beta</a>); its manual has them too, in chapter 17, and the <a href="https://github.com/AstroGibbon363/panostitch/wiki/FAQ">wiki</a> has a few more.</p>
+      <div class="faq">
+      <details>
+        <summary>Is it free? Does it send my photos anywhere?</summary>
+        <p>It is free and open source (GNU GPL 3 or later): no account, no ads, no subscription. It never connects to the internet; your photos stay on your computer.</p>
+      </details>
+      <details>
+        <summary>Windows or macOS warns me when I start it.</summary>
+        <p>The downloads are not signed yet (signing certificates cost money). The warning is about the missing signature, not about anything found in the program. How to start it anyway: <a href="#download">Starting the program</a>.</p>
+      </details>
+      <details>
+        <summary>Where is the Star stacking tab (or plate solving, FITS)?</summary>
+        <p>In <strong>☀ Day</strong> mode the tools for the night sky are hidden. Click <strong>★ Night</strong> at the top right. Hiding changes no setting.</p>
+      </details>
+      <details>
+        <summary>My result looks black, grey or flat.</summary>
+        <p>Night photos and astronomy frames are <em>linear</em>: the light as measured, which looks dark until it is stretched. Click <strong>Auto stretch</strong> (in the Panorama tab also <strong>Auto exposure</strong>). A file saved as <strong>Linear (for processing)</strong> (FITS, XISF, TIFF) looks dark in ordinary viewers; that is normal, it is meant for further processing. For a picture to look at, save <strong>Stretched (for viewing)</strong>, or JPEG / PNG. <strong>View</strong> → <strong>As saved</strong> shows what the file will hold; see Saving.</p>
+      </details>
+      <details>
+        <summary>Some photos stay UNLINKED.</summary>
+        <p>Check that each really overlaps a neighbour (by a third or more). Photos taken by hand or with a phone: choose the <strong>handheld / phone / indoors</strong> preset and <strong>Match</strong> again. Frames with only sky need the RAW files and <strong>all pairs</strong>: they are then matched by their stars. Ground close to the camera shifts between shots (parallax) and may not match at all. More in Troubleshooting; as a last resort, switch on <strong>show unlinked images</strong> and place them with <strong>Ctrl+drag</strong>.</p>
+      </details>
+      <details>
+        <summary>My stack shows little coloured streaks or dots.</summary>
+        <p>Hot pixels of the sensor: aligning the frames on the stars smears each one into a short red, green or blue dash. Best: take dark frames (the same exposure, ISO and temperature, with the lens cap on) and add them. Without darks, <strong>Take out hot pixels</strong> (Star stacking, under the light frames) takes them out.</p>
+      </details>
+      <details>
+        <summary>It is slow, or runs out of memory.</summary>
+        <p>Turn on <strong>half size</strong> (Panorama: <strong>Advanced</strong> in the left column; Star stacking: <strong>Half size</strong>) before loading: 4× faster, a quarter of the memory. In the Panorama tab RAW files are read again at full size for saving. When saving needs more memory than is free, the message says which <strong>Output size</strong> fits.</p>
+      </details>
+      <details>
+        <summary>My camera's RAW files are not read, or come out turned.</summary>
+        <p>Try another converter in <strong>RAW via</strong>; for a camera the built-in decoder does not know, install LibRaw and choose <strong>libraw</strong>. Photos turned the wrong way (shot straight up, mixed orientation tags): <strong>Ignore EXIF orientation</strong>. See RAW files.</p>
+      </details>
+      <details>
+        <summary>Which format should I save?</summary>
+        <p>To share or print: JPEG (small) or 16-bit TIFF (best quality). To go on processing in the Post-processing tab, Siril or PixInsight: FITS or XISF, <strong>Linear (for processing)</strong>. See Saving.</p>
+      </details>
+      <details>
+        <summary>Can I use it without the window?</summary>
+        <p>Yes: <code>panocli</code> does what the tabs do from a terminal (<code>panocli --help</code>), and <code>panocli run</code> runs a project saved in the window again, e.g. on other photos. See Use without the window.</p>
+      </details>
       </div>
     </div>
   </section>

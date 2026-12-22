@@ -35,8 +35,10 @@
     </a>
     <nav aria-label="Secciones">
       <a href="#tools">Qué hace</a>
+      <a href="#new">Novedades</a>
       <a href="#download">Descargar</a>
       <a href="#manual">Manual</a>
+      <a href="#faq">Preguntas</a>
       <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>
     </nav>
     <nav class="langs-top" aria-label="Idioma">
@@ -130,6 +132,47 @@
     </div>
   </section>
 
+  <section id="new">
+    <div class="wrap">
+      <h2>Novedades de la v0.5</h2>
+      <p class="intro">La v0.5 se está probando ahora: pruebe la <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">versión de prueba v0.5.0-beta1</a> e informe de lo que falle en <a href="https://github.com/AstroGibbon363/panostitch/issues">GitHub</a>. La v0.4.7 sigue siendo la versión estable hasta que salga la v0.5.0.</p>
+      <div class="news">
+        <div class="new">
+          <h3>Una ventana más sencilla</h3>
+          <p><strong>☀ Día / ★ Noche</strong> arriba a la derecha: Día oculta las herramientas para el cielo nocturno. Los ajustes que rara vez se necesitan esperan en <strong>Avanzado ▸</strong>, y una ventana de bienvenida y un breve recorrido por cada pestaña ayudan al empezar.</p>
+        </div>
+        <div class="new">
+          <h3>Noche roja</h3>
+          <p>Todo en pantalla en rojo sobre negro, también las imágenes, para que la vista siga adaptada a la oscuridad al trabajar fuera de noche. Además, 8 colores de acento y la elección de los colores de las marcas (la línea del horizonte, las estrellas, la cuadrícula).</p>
+        </div>
+        <div class="new">
+          <h3>Estelas de satélites y píxeles calientes</h3>
+          <p>En un panorama, <strong>Buscar estelas</strong> encuentra las estelas de satélites, aviones y meteoros y las cubre con el cielo de al lado, o toma ese lugar de otra foto con las estrellas reales. Los píxeles calientes se eliminan, en panoramas y en apilados sin darks.</p>
+        </div>
+        <div class="new">
+          <h3>Cuadrícula celeste con constelaciones</h3>
+          <p>Sobre el panorama: la cuadrícula AR / Dec, una cuadrícula de altura / acimut con la brújula, las líneas, nombres y límites de las constelaciones y los nombres de estrellas brillantes y objetos de cielo profundo.</p>
+        </div>
+        <div class="new">
+          <h3>Nuevas herramientas de revelado</h3>
+          <p><strong>Textura</strong>, <strong>Claridad</strong> y <strong>Eliminar neblina</strong>; una máscara de cielo / primer plano que funciona como una máscara de capa, con tres máscaras propias más; un modo para ojos de pez circulares.</p>
+        </div>
+        <div class="new">
+          <h3>Un panorama uniforme</h3>
+          <p>La exposición y el balance de blancos de cada foto antes de unir (<strong>Preedición de fotos</strong>), e <strong>Igualar</strong> iguala por sí solo el brillo y el color de un panorama de día tras emparejar. Además, un panorama más pequeño tiene menos ruido.</p>
+        </div>
+        <div class="new">
+          <h3>Filtros y banda estrecha</h3>
+          <p>Para cámaras mono: las tomas con L, R, G, B, Hα, OIII y SII se apilan filtro a filtro y se combinan en las paletas SHO, HOO, LRGB y otras.</p>
+        </div>
+        <div class="new">
+          <h3>Más rápido, y desde un terminal</h3>
+          <p>El apilado de estrellas y el guardado de un panorama son unas dos veces más rápidos, y un panorama cargado ocupa un tercio menos de memoria. <code>panocli</code> hace sin ventana lo que hace cada pestaña.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="why">
     <div class="wrap story">
       <div>
@@ -195,6 +238,55 @@
         <p>Los cambios de cada versión están en el <a href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/CHANGELOG.md">registro de cambios</a> (en inglés). El código fuente y cómo compilarlo están en <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>.</p>
         <h3 class="privacy">Privacidad</h3>
         <p>PanoStitch nunca se conecta a internet: sin cuentas, sin seguimiento, no se envía nada a ninguna parte. Este sitio no usa cookies ni analítica. Lo aloja GitHub Pages, y el botón de descarga consulta a GitHub cuál es la última versión.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <p class="intro">Haga clic en una pregunta para ver la respuesta. Las respuestas son para la v0.5 (ahora en la <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">beta</a>); también están en su manual, en el capítulo 17, y la <a href="https://github.com/AstroGibbon363/panostitch/wiki/FAQ">wiki</a> (en inglés) tiene algunas más.</p>
+      <div class="faq">
+      <details>
+        <summary>¿Es gratis? ¿Envía mis fotos a algún sitio?</summary>
+        <p>Es gratis y de código abierto (GNU GPL 3 o posterior): sin cuenta, sin anuncios, sin suscripción. Nunca se conecta a Internet; sus fotos se quedan en su ordenador.</p>
+      </details>
+      <details>
+        <summary>Windows o macOS avisa al iniciarlo.</summary>
+        <p>Las descargas aún no están firmadas (los certificados de firma cuestan dinero). El aviso se refiere a la firma que falta, no a algo encontrado en el programa. Cómo iniciarlo de todos modos: <a href="#download">Iniciar el programa</a>.</p>
+      </details>
+      <details>
+        <summary>¿Dónde está la pestaña Apilado de estrellas (o la astrometría, FITS)?</summary>
+        <p>En el modo <strong>☀ Día</strong> las herramientas para el cielo nocturno están ocultas. Haga clic en <strong>★ Noche</strong> arriba a la derecha. Ocultar no cambia ningún ajuste.</p>
+      </details>
+      <details>
+        <summary>Mi resultado sale negro, gris o apagado.</summary>
+        <p>Las fotos nocturnas y las tomas astronómicas son <em>lineales</em>: la luz tal como se midió, que se ve oscura hasta que se estira. Haga clic en <strong>Estirado automático</strong> (en la pestaña Panorama también <strong>Exposición automática</strong>). Un archivo guardado como <strong>Lineal (para procesar)</strong> (FITS, XISF, TIFF) se ve oscuro en los visores normales; es normal, está pensado para seguir procesándolo. Para una imagen que mirar, guarde <strong>Estirada (para ver)</strong>, o JPEG / PNG. <strong>Vista</strong> → <strong>Como se guarda</strong> muestra lo que contendrá el archivo; vea Guardar.</p>
+      </details>
+      <details>
+        <summary>Algunas fotos se quedan UNLINKED.</summary>
+        <p>Compruebe que cada una se solapa de verdad con una vecina (un tercio o más). Fotos a mano o con el móvil: elija el preajuste <strong>a mano / móvil / interiores</strong> y otra vez <strong>Emparejar</strong>. Las tomas solo de cielo necesitan los archivos RAW y <strong>todos los pares</strong>: así se emparejan por sus estrellas. El suelo cercano a la cámara se desplaza entre tomas (paralaje) y puede no emparejarse en absoluto. Más en Solución de problemas; como último recurso, active <strong>mostrar imágenes no enlazadas</strong> y colóquelas con <strong>Ctrl+arrastrar</strong>.</p>
+      </details>
+      <details>
+        <summary>Mi apilado muestra pequeños trazos o puntos de color.</summary>
+        <p>Los píxeles calientes del sensor: al alinear las tomas por las estrellas, cada uno se estira en un trazo corto rojo, verde o azul. Lo mejor: tomar darks (misma exposición, ISO y temperatura, con la tapa puesta) y añadirlos. Sin darks, <strong>Quitar los píxeles calientes</strong> (Apilado de estrellas, bajo las tomas de luz) los quita.</p>
+      </details>
+      <details>
+        <summary>Va lento o se queda sin memoria.</summary>
+        <p>Active <strong>RAW a medio tamaño</strong> antes de cargar (Panorama: <strong>Avanzado</strong> en la columna izquierda; Apilado de estrellas: <strong>Medio tamaño</strong>): 4× más rápido, una cuarta parte de la memoria. En la pestaña Panorama los RAW se vuelven a leer a tamaño completo para guardar. Cuando guardar necesita más memoria de la libre, el mensaje dice qué <strong>Tamaño de salida</strong> cabe.</p>
+      </details>
+      <details>
+        <summary>Los RAW de mi cámara no se leen, o salen girados.</summary>
+        <p>Pruebe otro conversor en <strong>RAW con</strong>; para una cámara que el decodificador integrado no conoce, instale LibRaw y elija <strong>libraw</strong>. Fotos giradas mal (tomadas hacia arriba, etiquetas de orientación mezcladas): <strong>Ignorar la orientación EXIF</strong>. Vea Archivos RAW.</p>
+      </details>
+      <details>
+        <summary>¿En qué formato guardo?</summary>
+        <p>Para compartir o imprimir: JPEG (pequeño) o TIFF de 16 bits (la mejor calidad). Para seguir procesando en la pestaña Posprocesado, Siril o PixInsight: FITS o XISF, <strong>Lineal (para procesar)</strong>. Vea Guardar.</p>
+      </details>
+      <details>
+        <summary>¿Se puede usar sin la ventana?</summary>
+        <p>Sí: <code>panocli</code> hace desde un terminal lo que hacen las pestañas (<code>panocli --help</code>), y <code>panocli run</code> vuelve a ejecutar un proyecto guardado en la ventana, por ejemplo con otras fotos. Vea Uso sin la ventana.</p>
+      </details>
       </div>
     </div>
   </section>

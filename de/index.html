@@ -35,8 +35,10 @@
     </a>
     <nav aria-label="Abschnitte">
       <a href="#tools">Was es kann</a>
+      <a href="#new">Neu</a>
       <a href="#download">Download</a>
       <a href="#manual">Handbuch</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>
     </nav>
     <nav class="langs-top" aria-label="Sprache">
@@ -130,6 +132,47 @@
     </div>
   </section>
 
+  <section id="new">
+    <div class="wrap">
+      <h2>Neu in v0.5</h2>
+      <p class="intro">v0.5 wird gerade getestet: Probieren Sie die <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">Testversion v0.5.0-beta1</a> aus und melden Sie, was schiefgeht, auf <a href="https://github.com/AstroGibbon363/panostitch/issues">GitHub</a>. Bis v0.5.0 erscheint, bleibt v0.4.7 die stabile Version.</p>
+      <div class="news">
+        <div class="new">
+          <h3>Ein einfacheres Fenster</h3>
+          <p><strong>☀ Tag / ★ Nacht</strong> oben rechts: Tag blendet die Werkzeuge für den Nachthimmel aus. Selten gebrauchte Einstellungen warten unter <strong>Erweitert ▸</strong>, und ein Willkommensfenster und eine kurze Tour durch jeden Tab helfen beim Einstieg.</p>
+        </div>
+        <div class="new">
+          <h3>Rote Nacht</h3>
+          <p>Alles auf dem Bildschirm in Rot auf Schwarz, auch die Bilder, damit die Augen bei der Arbeit draußen in der Nacht an die Dunkelheit gewöhnt bleiben. Dazu 8 Akzentfarben und eine Wahl der Farben für die Markierungen (Horizontlinie, Sterne, Gitter).</p>
+        </div>
+        <div class="new">
+          <h3>Satellitenspuren und Hotpixel</h3>
+          <p>Im Panorama findet <strong>Spuren finden</strong> die Spuren von Satelliten, Flugzeugen und Meteoren und übermalt sie mit dem Himmel daneben, oder nimmt die Stelle aus einem anderen Foto mit den echten Sternen. Hotpixel werden entfernt, in Panoramen und in Stacks ohne Darks.</p>
+        </div>
+        <div class="new">
+          <h3>Himmelsgitter mit Sternbildern</h3>
+          <p>Über dem Panorama: das RA/Dec-Gitter, ein Höhen-/Azimut-Gitter mit Kompass, die Linien, Namen und Grenzen der Sternbilder und die Namen heller Sterne und Deep-Sky-Objekte.</p>
+        </div>
+        <div class="new">
+          <h3>Neue Werkzeuge für die Bearbeitung</h3>
+          <p><strong>Struktur</strong>, <strong>Klarheit</strong> und <strong>Dunst entfernen</strong>; eine Himmel-/Vordergrund-Maske, die wie eine Ebenenmaske arbeitet, dazu drei weitere eigene Masken; ein Modus für Zirkular-Fisheyes.</p>
+        </div>
+        <div class="new">
+          <h3>Ein gleichmäßiges Panorama</h3>
+          <p>Belichtung und Weißabgleich jedes Fotos vor dem Zusammenfügen (<strong>Fotos vorbearbeiten</strong>), und <strong>Angleichen</strong> gleicht Helligkeit und Farbe eines Tagespanoramas nach dem Zuordnen von selbst an. Ein kleineres Panorama rauscht außerdem weniger.</p>
+        </div>
+        <div class="new">
+          <h3>Filter und Schmalband</h3>
+          <p>Für Monokameras: Lights durch L, R, G, B, Hα, OIII und SII werden Filter für Filter gestackt und in den Paletten SHO, HOO, LRGB und weiteren kombiniert.</p>
+        </div>
+        <div class="new">
+          <h3>Schneller, und auch im Terminal</h3>
+          <p>Sterne stacken und ein Panorama speichern gehen etwa doppelt so schnell, und ein geladenes Panorama braucht ein Drittel weniger Speicher. <code>panocli</code> macht ohne Fenster, was jeder Tab macht.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="why">
     <div class="wrap story">
       <div>
@@ -195,6 +238,55 @@
         <p>Was sich in jeder Version geändert hat, steht im <a href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/CHANGELOG.md">Changelog</a> (auf Englisch). Der Quellcode und die Anleitung zum Bauen liegen auf <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>.</p>
         <h3 class="privacy">Datenschutz</h3>
         <p>PanoStitch verbindet sich nie mit dem Internet: kein Konto, kein Tracking, nichts wird irgendwohin gesendet. Diese Website verwendet keine Cookies und keine Analyse-Werkzeuge. Sie wird von GitHub Pages bereitgestellt, und der Download-Knopf fragt bei GitHub nach der neuesten Version.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Häufige Fragen</h2>
+      <p class="intro">Ein Klick auf eine Frage zeigt die Antwort. Die Antworten gelten für v0.5 (jetzt in der <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">Beta</a>); ihr Handbuch enthält sie auch, in Kapitel 17, und das <a href="https://github.com/AstroGibbon363/panostitch/wiki/FAQ">Wiki</a> (auf Englisch) noch einige mehr.</p>
+      <div class="faq">
+      <details>
+        <summary>Ist es kostenlos? Schickt es meine Fotos irgendwohin?</summary>
+        <p>Es ist kostenlos und quelloffen (GNU GPL 3 oder neuer): ohne Konto, ohne Werbung, ohne Abo. Es verbindet sich nie mit dem Internet; Ihre Fotos bleiben auf Ihrem Computer.</p>
+      </details>
+      <details>
+        <summary>Windows oder macOS warnt beim Start.</summary>
+        <p>Die Downloads sind noch nicht signiert (Signaturzertifikate kosten Geld). Die Warnung betrifft die fehlende Signatur, nicht etwas, das im Programm gefunden wurde. Wie Sie es trotzdem starten: <a href="#download">Programm starten</a>.</p>
+      </details>
+      <details>
+        <summary>Wo ist der Tab Sterne stacken (oder die Astrometrie, FITS)?</summary>
+        <p>Im Modus <strong>☀ Tag</strong> sind die Werkzeuge für den Nachthimmel ausgeblendet. Klicken Sie oben rechts auf <strong>★ Nacht</strong>. Das Ausblenden ändert keine Einstellung.</p>
+      </details>
+      <details>
+        <summary>Mein Ergebnis ist schwarz, grau oder flau.</summary>
+        <p>Nachtfotos und Astro-Aufnahmen sind <em>linear</em>: das Licht, wie es gemessen wurde, und das sieht dunkel aus, bis es gestreckt wird. Klicken Sie auf <strong>Automatisch strecken</strong> (im Tab Panorama auch <strong>Automatische Belichtung</strong>). Eine Datei, gespeichert als <strong>Linear (zur Bearbeitung)</strong> (FITS, XISF, TIFF), sieht in gewöhnlichen Bildbetrachtern dunkel aus; das ist normal, sie ist für die Weiterbearbeitung gedacht. Für ein Bild zum Ansehen speichern Sie <strong>Gestreckt (zum Ansehen)</strong> oder JPEG / PNG. <strong>Ansicht</strong> → <strong>Wie gespeichert</strong> zeigt, was die Datei enthalten wird; siehe Speichern.</p>
+      </details>
+      <details>
+        <summary>Einige Fotos bleiben UNLINKED.</summary>
+        <p>Prüfen Sie, ob sich jedes wirklich mit einem Nachbarn überlappt (um ein Drittel oder mehr). Fotos aus der Hand oder vom Handy: Wählen Sie die Vorgabe <strong>aus der Hand / Handy / innen</strong> und dann erneut <strong>Zuordnen</strong>. Bilder nur mit Himmel brauchen die RAW-Dateien und <strong>alle Paare</strong>: Dann werden sie anhand ihrer Sterne zugeordnet. Boden nahe der Kamera verschiebt sich zwischen den Aufnahmen (Parallaxe) und passt womöglich gar nicht. Mehr unter Fehlerbehebung; als letzter Ausweg <strong>nicht verbundene Bilder zeigen</strong> einschalten und die Bilder mit <strong>Strg+Ziehen</strong> platzieren.</p>
+      </details>
+      <details>
+        <summary>Mein Stack zeigt kleine farbige Striche oder Punkte.</summary>
+        <p>Hotpixel des Sensors: Das Ausrichten der Bilder an den Sternen zieht jedes zu einem kurzen roten, grünen oder blauen Strich. Am besten nehmen Sie Darks auf (gleiche Belichtung, ISO und Temperatur, mit Objektivdeckel) und fügen sie hinzu. Ohne Darks entfernt sie <strong>Hotpixel entfernen</strong> (Sterne stacken, unter den Light-Bildern).</p>
+      </details>
+      <details>
+        <summary>Es ist langsam oder der Speicher reicht nicht.</summary>
+        <p>Schalten Sie vor dem Laden <strong>halbe Größe</strong> ein (Panorama: <strong>Erweitert</strong> in der linken Spalte; Sterne stacken: <strong>Halbe Größe</strong>): 4× schneller, ein Viertel des Speichers. Im Tab Panorama werden RAW-Dateien zum Speichern erneut in voller Größe gelesen. Braucht das Speichern mehr Speicher als frei ist, nennt die Meldung die passende <strong>Ausgabegröße</strong>.</p>
+      </details>
+      <details>
+        <summary>Die RAW-Dateien meiner Kamera werden nicht gelesen oder sind gedreht.</summary>
+        <p>Versuchen Sie einen anderen Konverter unter <strong>RAW über</strong>; für eine Kamera, die der eingebaute Decoder nicht kennt, installieren Sie LibRaw und wählen <strong>libraw</strong>. Falsch gedrehte Fotos (senkrecht nach oben aufgenommen, gemischte Ausrichtungs-Tags): <strong>EXIF-Ausrichtung ignorieren</strong>. Siehe RAW-Dateien.</p>
+      </details>
+      <details>
+        <summary>In welchem Format soll ich speichern?</summary>
+        <p>Zum Teilen oder Drucken: JPEG (klein) oder 16-Bit-TIFF (beste Qualität). Zur Weiterbearbeitung im Tab Nachbearbeitung, in Siril oder PixInsight: FITS oder XISF, <strong>Linear (zur Bearbeitung)</strong>. Siehe Speichern.</p>
+      </details>
+      <details>
+        <summary>Geht es auch ohne Fenster?</summary>
+        <p>Ja: <code>panocli</code> erledigt im Terminal, was die Tabs tun (<code>panocli --help</code>), und <code>panocli run</code> führt ein im Fenster gespeichertes Projekt erneut aus, etwa mit anderen Fotos. Siehe Verwendung ohne Fenster.</p>
+      </details>
       </div>
     </div>
   </section>

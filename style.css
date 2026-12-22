@@ -120,3 +120,19 @@ h3.privacy { margin-top: 24px; }
   .facts { grid-template-columns: 1fr; }
   .btn { width: 100%; justify-content: center; }
 }
+
+/* FAQ */
+.faq { max-width: 52em; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style-position: outside; margin-left: 1.1em; }
+.faq summary:hover { color: #fff; }
+.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.faq details p { margin: 0 0 16px 1.1em; color: var(--muted); }
+.faq details p strong { color: var(--text); }
+
+/* New in this version */
+.news { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.new { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.new h3 { margin: 0 0 8px; font-size: 17px; }
+.new p { margin: 0; color: var(--muted); font-size: 15px; }
+.new p strong { color: var(--text); }

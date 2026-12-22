@@ -35,8 +35,10 @@
     </a>
     <nav aria-label="Části stránky">
       <a href="#tools">Co umí</a>
+      <a href="#new">Novinky</a>
       <a href="#download">Stáhnout</a>
       <a href="#manual">Návod</a>
+      <a href="#faq">Otázky</a>
       <a href="https://github.com/AstroGibbon363/panostitch">GitHub</a>
     </nav>
     <nav class="langs-top" aria-label="Jazyk">
@@ -130,6 +132,47 @@
     </div>
   </section>
 
+  <section id="new">
+    <div class="wrap">
+      <h2>Novinky ve verzi 0.5</h2>
+      <p class="intro">Verze 0.5 se právě testuje: vyzkoušejte <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">testovací verzi v0.5.0-beta1</a> a co nefunguje, nahlaste na <a href="https://github.com/AstroGibbon363/panostitch/issues">GitHubu</a>. Stabilní verzí zůstává v0.4.7, dokud nevyjde v0.5.0.</p>
+      <div class="news">
+        <div class="new">
+          <h3>Jednodušší okno</h3>
+          <p><strong>☀ Den / ★ Noc</strong> vpravo nahoře: Den skryje nástroje pro noční oblohu. Málokdy potřebná nastavení čekají pod <strong>Pokročilé ▸</strong> a na začátku pomůže uvítací okno a krátká prohlídka každé karty.</p>
+        </div>
+        <div class="new">
+          <h3>Červená noc</h3>
+          <p>Vše na obrazovce červeně na černé, i obrázky, aby si oči při práci venku v noci zachovaly přivyknutí na tmu. K tomu 8 barev zvýraznění a volba barev značek (čára obzoru, hvězdy, mřížka).</p>
+        </div>
+        <div class="new">
+          <h3>Stopy satelitů a horké pixely</h3>
+          <p>V panoramatu <strong>Najít stopy</strong> najde stopy satelitů, letadel a meteorů a zakreslí je oblohou vedle nich, nebo to místo vezme z jiné fotky se skutečnými hvězdami. Horké pixely zmizí v panoramatech i ve stacích bez darků.</p>
+        </div>
+        <div class="new">
+          <h3>Mřížka oblohy se souhvězdími</h3>
+          <p>Nad panoramatem: mřížka RA / Dec, mřížka výšky a azimutu s kompasem, obrazce, názvy a hranice souhvězdí a názvy jasných hvězd a objektů vzdáleného vesmíru.</p>
+        </div>
+        <div class="new">
+          <h3>Nové nástroje na úpravy</h3>
+          <p><strong>Textura</strong>, <strong>Čistota</strong> a <strong>Odstranit opar</strong>; maska oblohy a popředí, která funguje jako maska vrstvy, a k ní tři další vlastní masky; režim pro kruhové rybí oko.</p>
+        </div>
+        <div class="new">
+          <h3>Vyrovnané panorama</h3>
+          <p>Expozice a vyvážení bílé každé fotky před skládáním (<strong>Předúpravy fotek</strong>) a <strong>Vyrovnat</strong> po párování samo vyrovná jas a barvu denního panoramatu. Menší panorama má navíc méně šumu.</p>
+        </div>
+        <div class="new">
+          <h3>Filtry a úzkopásmové snímky</h3>
+          <p>Pro monochromatické kamery: snímky přes L, R, G, B, Hα, OIII a SII se složí filtr po filtru a spojí v paletách SHO, HOO, LRGB a dalších.</p>
+        </div>
+        <div class="new">
+          <h3>Rychlejší a i z terminálu</h3>
+          <p>Skládání hvězd a ukládání panoramatu jsou zhruba dvakrát rychlejší a načtené panorama zabere o třetinu méně paměti. <code>panocli</code> umí bez okna to, co každá karta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="why">
     <div class="wrap story">
       <div>
@@ -195,6 +238,55 @@
         <p>Co se v každé verzi změnilo, je v <a href="https://github.com/AstroGibbon363/panostitch/blob/v0.4.7/CHANGELOG.md">seznamu změn</a> (anglicky). Zdrojový kód a postup sestavení najdete na <a href="https://github.com/AstroGibbon363/panostitch">GitHubu</a>.</p>
         <h3 class="privacy">Soukromí</h3>
         <p>PanoStitch se nikdy nepřipojuje k internetu: žádné účty, žádné sledování, nic se nikam neposílá. Tento web nepoužívá cookies ani analytiku. Hostuje ho GitHub Pages a tlačítko pro stažení se GitHubu ptá na nejnovější verzi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Časté otázky</h2>
+      <p class="intro">Odpověď se ukáže po kliknutí na otázku. Odpovědi platí pro verzi 0.5 (teď v <a href="https://github.com/AstroGibbon363/panostitch/releases/tag/v0.5.0-beta1">betaverzi</a>); jsou i v jejím návodu, v kapitole 17, a s několika dalšími na <a href="https://github.com/AstroGibbon363/panostitch/wiki/FAQ">wiki</a> (anglicky).</p>
+      <div class="faq">
+      <details>
+        <summary>Je zdarma? Posílá moje fotky někam?</summary>
+        <p>Je zdarma a s otevřeným kódem (GNU GPL 3 nebo novější): bez účtu, bez reklam, bez předplatného. Nikdy se nepřipojuje k internetu; fotky zůstávají ve vašem počítači.</p>
+      </details>
+      <details>
+        <summary>Windows nebo macOS při spuštění varuje.</summary>
+        <p>Stažené soubory zatím nejsou podepsané (podpisové certifikáty stojí peníze). Varování se týká chybějícího podpisu, ne něčeho nalezeného v programu. Jak ho přesto spustit: <a href="#download">Spuštění programu</a>.</p>
+      </details>
+      <details>
+        <summary>Kde je karta Skládání hvězd (nebo určení polohy na obloze, FITS)?</summary>
+        <p>V režimu <strong>☀ Den</strong> jsou nástroje pro noční oblohu skryté. Klikněte vpravo nahoře na <strong>★ Noc</strong>. Skrytí nemění žádné nastavení.</p>
+      </details>
+      <details>
+        <summary>Výsledek je černý, šedý nebo mdlý.</summary>
+        <p>Noční fotky a astronomické snímky jsou <em>lineární</em>: světlo tak, jak bylo naměřeno, a dokud se neroztáhne, vypadá tmavě. Klikněte na <strong>Automatické roztažení</strong> (v kartě Panorama také <strong>Automatická expozice</strong>). Soubor uložený jako <strong>Lineární (ke zpracování)</strong> (FITS, XISF, TIFF) vypadá v běžných prohlížečích tmavě; to je v pořádku, je určený k dalšímu zpracování. Obrázek k prohlížení uložte jako <strong>Roztažené (k prohlížení)</strong> nebo JPEG / PNG. <strong>Pohled</strong> → <strong>Jak se uloží</strong> ukáže, co soubor bude obsahovat; viz Ukládání.</p>
+      </details>
+      <details>
+        <summary>Některé fotky zůstávají UNLINKED.</summary>
+        <p>Zkontrolujte, že se každá opravdu překrývá se sousední (o třetinu nebo víc). Fotky z ruky nebo z mobilu: zvolte předvolbu <strong>z ruky / mobil / interiér</strong> a znovu <strong>Spárovat</strong>. Snímky jen s oblohou potřebují soubory RAW a <strong>všechny páry</strong>: pak se spárují podle hvězd. Zem blízko fotoaparátu se mezi snímky posouvá (paralaxa) a spárovat se nemusí vůbec. Víc v Řešení problémů; jako poslední možnost zapněte <strong>ukázat nepropojené obrázky</strong> a umístěte je pomocí <strong>Ctrl+tažení</strong>.</p>
+      </details>
+      <details>
+        <summary>Ve složeném snímku jsou malé barevné čárky nebo tečky.</summary>
+        <p>Horké pixely snímače: zarovnání snímků podle hvězd z každého udělá krátkou červenou, zelenou nebo modrou čárku. Nejlepší je nafotit darky (stejná expozice, ISO a teplota, s krytkou na objektivu) a přidat je. Bez darků je odstraní <strong>Odstranit horké pixely</strong> (Skládání hvězd, pod světlými snímky).</p>
+      </details>
+      <details>
+        <summary>Je to pomalé, nebo dochází paměť.</summary>
+        <p>Před načtením zapněte <strong>poloviční velikost</strong> (Panorama: <strong>Pokročilé</strong> v levém sloupci; Skládání hvězd: <strong>Poloviční velikost</strong>): 4× rychlejší, čtvrtina paměti. V kartě Panorama se soubory RAW pro uložení načtou znovu v plné velikosti. Když uložení potřebuje víc paměti, než je volné, hlášení řekne, která <strong>Výstupní velikost</strong> se vejde.</p>
+      </details>
+      <details>
+        <summary>Soubory RAW z mého fotoaparátu se nenačtou, nebo jsou otočené.</summary>
+        <p>Zkuste jiný převodník v <strong>RAW přes</strong>; pro fotoaparát, který vestavěný dekodér nezná, nainstalujte LibRaw a zvolte <strong>libraw</strong>. Fotky otočené špatně (focené přímo vzhůru, smíšené značky orientace): <strong>Ignorovat orientaci z EXIF</strong>. Viz Soubory RAW.</p>
+      </details>
+      <details>
+        <summary>Do jakého formátu ukládat?</summary>
+        <p>Ke sdílení nebo tisku: JPEG (malý) nebo 16bitový TIFF (nejlepší kvalita). K dalšímu zpracování v kartě Dodatečné úpravy, v Sirilu nebo PixInsightu: FITS nebo XISF, <strong>Lineární (ke zpracování)</strong>. Viz Ukládání.</p>
+      </details>
+      <details>
+        <summary>Dá se používat bez okna?</summary>
+        <p>Ano: <code>panocli</code> dělá z terminálu to, co karty (<code>panocli --help</code>), a <code>panocli run</code> znovu spustí projekt uložený v okně, třeba na jiných fotkách. Viz Použití bez okna.</p>
+      </details>
       </div>
     </div>
   </section>

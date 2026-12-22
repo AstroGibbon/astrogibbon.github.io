@@ -99,6 +99,8 @@ T["en"] = dict(
     faq=[
         ['Is it free? Does it send my photos anywhere?',
          'It is free and open source (GNU GPL 3 or later): no account, no ads, no subscription. It never connects to the internet; your photos stay on your computer.'],
+        ['Is it only for astrophotography? Is it hard to use?',
+         'No, and no. In <strong>☀ Day</strong> mode it is a panorama program for everyday photos: landscapes, cities, interiors, panoramas shot by hand or with a phone (the <strong>handheld / phone / indoors</strong> preset), maps and documents photographed in parts, and day timelapses; the night-sky tools are hidden. With <strong>Simple</strong> on, only the controls most photos need stay in view: add the photos, click <strong>▶ Run all steps</strong>, save. A welcome window and a short tour of each tab (<strong>Tour ▾</strong>) show the way at the start.'],
         ['Windows or macOS warns me when I start it.',
          'The downloads are not signed yet (signing certificates cost money). The warning is about the missing signature, not about anything found in the program. How to start it anyway: <a href="#download">Starting the program</a>.'],
         ['Where is the Star stacking tab (or plate solving, FITS)?',
@@ -217,6 +219,8 @@ T["cs"] = dict(
     faq=[
         ['Je zdarma? Posílá moje fotky někam?',
          'Je zdarma a s otevřeným kódem (GNU GPL 3 nebo novější): bez účtu, bez reklam, bez předplatného. Nikdy se nepřipojuje k internetu; fotky zůstávají ve vašem počítači.'],
+        ['Je jen pro astrofotografii? Je těžké ho ovládat?',
+         'Ne a ne. V režimu <strong>☀ Den</strong> je to program na panoramata z běžných fotek: krajiny, města, interiéry, panoramata focená z ruky nebo mobilem (předvolba <strong>z ruky / mobil / interiér</strong>), mapy a dokumenty nafocené po částech a denní timelapse; nástroje pro noční oblohu jsou skryté. Se zapnutým režimem <strong>Jednoduchý</strong> zůstanou vidět jen ovládací prvky, které většina fotek potřebuje: přidejte fotky, klikněte na <strong>▶ Spustit všechny kroky</strong> a uložte. Na začátku ukáže cestu uvítací okno a krátký průvodce každou kartou (<strong>Průvodce ▾</strong>).'],
         ['Windows nebo macOS při spuštění varuje.',
          'Stažené soubory zatím nejsou podepsané (podpisové certifikáty stojí peníze). Varování se týká chybějícího podpisu, ne něčeho nalezeného v programu. Jak ho přesto spustit: <a href="#download">Spuštění programu</a>.'],
         ['Kde je karta Skládání hvězd (nebo určení polohy na obloze, FITS)?',
@@ -335,6 +339,8 @@ T["de"] = dict(
     faq=[
         ['Ist es kostenlos? Schickt es meine Fotos irgendwohin?',
          'Es ist kostenlos und quelloffen (GNU GPL 3 oder neuer): ohne Konto, ohne Werbung, ohne Abo. Es verbindet sich nie mit dem Internet; Ihre Fotos bleiben auf Ihrem Computer.'],
+        ['Ist es nur für Astrofotografie? Ist es schwer zu bedienen?',
+         'Nein und nein. Im Modus <strong>☀ Tag</strong> ist es ein Panoramaprogramm für alltägliche Fotos: Landschaften, Städte, Innenräume, Panoramen aus der Hand oder mit dem Handy (Vorgabe <strong>aus der Hand / Handy / innen</strong>), Karten und Dokumente in Teilen fotografiert, und Zeitraffer bei Tag; die Werkzeuge für den Nachthimmel sind ausgeblendet. Mit <strong>Einfach</strong> bleiben nur die Bedienelemente sichtbar, die die meisten Fotos brauchen: Fotos hinzufügen, <strong>▶ Alle Schritte ausführen</strong> klicken, speichern. Ein Willkommensfenster und ein kurzer Rundgang durch jeden Tab (<strong>Rundgang ▾</strong>) zeigen am Anfang den Weg.'],
         ['Windows oder macOS warnt beim Start.',
          'Die Downloads sind noch nicht signiert (Signaturzertifikate kosten Geld). Die Warnung betrifft die fehlende Signatur, nicht etwas, das im Programm gefunden wurde. Wie Sie es trotzdem starten: <a href="#download">Programm starten</a>.'],
         ['Wo ist der Tab Sterne stacken (oder die Astrometrie, FITS)?',
@@ -453,6 +459,8 @@ T["es"] = dict(
     faq=[
         ['¿Es gratis? ¿Envía mis fotos a algún sitio?',
          'Es gratis y de código abierto (GNU GPL 3 o posterior): sin cuenta, sin anuncios, sin suscripción. Nunca se conecta a Internet; sus fotos se quedan en su ordenador.'],
+        ['¿Es solo para astrofotografía? ¿Es difícil de usar?',
+         'No y no. En el modo <strong>☀ Día</strong> es un programa de panoramas para fotos de todos los días: paisajes, ciudades, interiores, panoramas hechos a mano o con el móvil (el preajuste <strong>a mano / móvil / interiores</strong>), mapas y documentos fotografiados por partes, y timelapses de día; las herramientas para el cielo nocturno quedan ocultas. Con <strong>Simple</strong> activado, solo se ven los controles que necesitan la mayoría de las fotos: añada las fotos, haga clic en <strong>▶ Ejecutar todos los pasos</strong> y guarde. Una ventana de bienvenida y un breve recorrido por cada pestaña (<strong>Recorrido ▾</strong>) le guían al principio.'],
         ['Windows o macOS avisa al iniciarlo.',
          'Las descargas aún no están firmadas (los certificados de firma cuestan dinero). El aviso se refiere a la firma que falta, no a algo encontrado en el programa. Cómo iniciarlo de todos modos: <a href="#download">Iniciar el programa</a>.'],
         ['¿Dónde está la pestaña Apilado de estrellas (o la astrometría, FITS)?',
@@ -571,6 +579,8 @@ T["fr"] = dict(
     faq=[
         ['Est-ce gratuit ? Envoie-t-il mes photos quelque part ?',
          "C'est gratuit et open source (GNU GPL 3 ou ultérieure) : sans compte, sans publicité, sans abonnement. Il ne se connecte jamais à Internet ; vos photos restent sur votre ordinateur."],
+        ["Est-il réservé à l'astrophotographie ? Est-il difficile à utiliser ?",
+         "Non et non. En mode <strong>☀ Jour</strong>, c'est un logiciel de panoramas pour les photos de tous les jours : paysages, villes, intérieurs, panoramas pris à main levée ou au téléphone (le préréglage <strong>à main levée / téléphone / intérieur</strong>), cartes et documents photographiés par morceaux, et timelapses de jour ; les outils pour le ciel nocturne sont masqués. Avec <strong>Simple</strong> activé, seuls restent visibles les réglages dont la plupart des photos ont besoin : ajoutez les photos, cliquez sur <strong>▶ Exécuter toutes les étapes</strong>, enregistrez. Une fenêtre d'accueil et une courte visite de chaque onglet (<strong>Visite ▾</strong>) montrent le chemin au début."],
         ['Windows ou macOS affiche un avertissement au lancement.',
          'Les téléchargements ne sont pas encore signés (les certificats de signature coûtent de l\'argent). L\'avertissement concerne la signature absente, pas quelque chose trouvé dans le programme. Comment le lancer quand même : <a href="#download">Lancer le programme</a>.'],
         ["Où est l'onglet Empilement d'étoiles (ou l'astrométrie, le FITS) ?",
@@ -689,6 +699,8 @@ T["pl"] = dict(
     faq=[
         ['Czy jest darmowy? Czy wysyła gdzieś moje zdjęcia?',
          'Jest darmowy i otwarty (GNU GPL 3 lub nowsza): bez konta, bez reklam, bez subskrypcji. Nigdy nie łączy się z internetem; zdjęcia zostają na twoim komputerze.'],
+        ['Czy jest tylko do astrofotografii? Czy jest trudny w obsłudze?',
+         'Nie i nie. W trybie <strong>☀ Dzień</strong> to program do panoram ze zwykłych zdjęć: krajobrazy, miasta, wnętrza, panoramy robione z ręki albo telefonem (ustawienie <strong>z ręki / telefon / wnętrza</strong>), mapy i dokumenty sfotografowane po kawałku oraz dzienne timelapse’y; narzędzia do nocnego nieba są ukryte. Z włączonym trybem <strong>Prosty</strong> widać tylko te elementy, których potrzebuje większość zdjęć: dodaj zdjęcia, kliknij <strong>▶ Wykonaj wszystkie kroki</strong> i zapisz. Na początku drogę pokazują okno powitalne i krótki przewodnik po każdej karcie (<strong>Przewodnik ▾</strong>).'],
         ['Windows lub macOS ostrzega przy uruchamianiu.',
          'Pliki do pobrania nie są jeszcze podpisane (certyfikaty podpisu kosztują). Ostrzeżenie dotyczy braku podpisu, a nie czegoś znalezionego w programie. Jak mimo to go uruchomić: <a href="#download">Uruchamianie programu</a>.'],
         ['Gdzie jest karta Stackowanie gwiazd (albo astrometria, FITS)?',

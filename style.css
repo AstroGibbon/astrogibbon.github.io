@@ -136,3 +136,11 @@ h3.privacy { margin-top: 24px; }
 .new h3 { margin: 0 0 8px; font-size: 17px; }
 .new p { margin: 0; color: var(--muted); font-size: 15px; }
 .new p strong { color: var(--text); }
+
+/* News: dated posts, newest first */
+.posts { max-width: 52em; display: grid; gap: 20px; }
+.post { border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+.post time { color: var(--muted); font-size: 14px; }
+.post h3 { margin: 4px 0 6px; font-size: 19px; }
+.post p { margin: 0; color: var(--muted); }
+.post p a { color: var(--text); }

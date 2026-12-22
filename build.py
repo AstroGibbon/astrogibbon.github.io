@@ -17,6 +17,8 @@ TAG = "v0.4.7"
 BETA = "v0.5.0-beta1"
 # True until the beta's release page exists: link the list of releases instead.
 BETA_LIST = True
+# True once the beta is out: the News section announces it.
+NEWS_BETA = False
 
 LANGS = ["en", "cs", "de", "es", "fr", "pl"]
 NAMES = {"en": "English", "cs": "Česky", "de": "Deutsch", "es": "Español", "fr": "Français", "pl": "Polski"}
@@ -104,7 +106,7 @@ T["en"] = dict(
         ['My result looks black, grey or flat.',
          'Night photos and astronomy frames are <em>linear</em>: the light as measured, which looks dark until it is stretched. Click <strong>Auto stretch</strong> (in the Panorama tab also <strong>Auto exposure</strong>). A file saved as <strong>Linear (for processing)</strong> (FITS, XISF, TIFF) looks dark in ordinary viewers; that is normal, it is meant for further processing. For a picture to look at, save <strong>Stretched (for viewing)</strong>, or JPEG / PNG. <strong>View</strong> → <strong>As saved</strong> shows what the file will hold; see Saving.'],
         ['Some photos stay UNLINKED.',
-         'Check that each really overlaps a neighbour (by a third or more). Photos taken by hand or with a phone: choose the <strong>handheld / phone / indoors</strong> preset and <strong>Match</strong> again. Frames with only sky need the RAW files and <strong>all pairs</strong>: they are then matched by their stars. Ground close to the camera shifts between shots (parallax) and may not match at all. More in Troubleshooting; as a last resort, switch on <strong>show unlinked images</strong> and place them with <strong>Ctrl+drag</strong>.'],
+         'Check that each really overlaps a neighbour (by a third or more). Photos taken by hand or with a phone: choose the <strong>handheld / phone / indoors</strong> preset and <strong>Match</strong> again. Frames with only sky need the RAW files and <strong>all pairs</strong>: they are then matched by their stars. Ground close to the camera shifts between shots (parallax) and may not match at all. Two photos that do not match: <strong>✚ Control points…</strong> (Matching) lets you click the same point in both. More in Troubleshooting; as a last resort, switch on <strong>show unlinked images</strong> and place them with <strong>Ctrl+drag</strong>.'],
         ['My stack shows little coloured streaks or dots.',
          'Hot pixels of the sensor: aligning the frames on the stars smears each one into a short red, green or blue dash. Best: take dark frames (the same exposure, ISO and temperature, with the lens cap on) and add them. Without darks, <strong>Take out hot pixels</strong> (Star stacking, under the light frames) takes them out.'],
         ['It is slow, or runs out of memory.',
@@ -222,7 +224,7 @@ T["cs"] = dict(
         ['Výsledek je černý, šedý nebo mdlý.',
          'Noční fotky a astronomické snímky jsou <em>lineární</em>: světlo tak, jak bylo naměřeno, a dokud se neroztáhne, vypadá tmavě. Klikněte na <strong>Automatické roztažení</strong> (v kartě Panorama také <strong>Automatická expozice</strong>). Soubor uložený jako <strong>Lineární (ke zpracování)</strong> (FITS, XISF, TIFF) vypadá v běžných prohlížečích tmavě; to je v pořádku, je určený k dalšímu zpracování. Obrázek k prohlížení uložte jako <strong>Roztažené (k prohlížení)</strong> nebo JPEG / PNG. <strong>Pohled</strong> → <strong>Jak se uloží</strong> ukáže, co soubor bude obsahovat; viz Ukládání.'],
         ['Některé fotky zůstávají UNLINKED.',
-         'Zkontrolujte, že se každá opravdu překrývá se sousední (o třetinu nebo víc). Fotky z ruky nebo z mobilu: zvolte předvolbu <strong>z ruky / mobil / interiér</strong> a znovu <strong>Spárovat</strong>. Snímky jen s oblohou potřebují soubory RAW a <strong>všechny páry</strong>: pak se spárují podle hvězd. Zem blízko fotoaparátu se mezi snímky posouvá (paralaxa) a spárovat se nemusí vůbec. Víc v Řešení problémů; jako poslední možnost zapněte <strong>ukázat nepropojené obrázky</strong> a umístěte je pomocí <strong>Ctrl+tažení</strong>.'],
+         'Zkontrolujte, že se každá opravdu překrývá se sousední (o třetinu nebo víc). Fotky z ruky nebo z mobilu: zvolte předvolbu <strong>z ruky / mobil / interiér</strong> a znovu <strong>Spárovat</strong>. Snímky jen s oblohou potřebují soubory RAW a <strong>všechny páry</strong>: pak se spárují podle hvězd. Zem blízko fotoaparátu se mezi snímky posouvá (paralaxa) a spárovat se nemusí vůbec. Dvě fotky, které se nespojí: v <strong>✚ Kontrolní body…</strong> (Párování) klikněte na stejný bod v obou. Víc v Řešení problémů; jako poslední možnost zapněte <strong>ukázat nepropojené obrázky</strong> a umístěte je pomocí <strong>Ctrl+tažení</strong>.'],
         ['Ve složeném snímku jsou malé barevné čárky nebo tečky.',
          'Horké pixely snímače: zarovnání snímků podle hvězd z každého udělá krátkou červenou, zelenou nebo modrou čárku. Nejlepší je nafotit darky (stejná expozice, ISO a teplota, s krytkou na objektivu) a přidat je. Bez darků je odstraní <strong>Odstranit horké pixely</strong> (Skládání hvězd, pod světlými snímky).'],
         ['Je to pomalé, nebo dochází paměť.',
@@ -340,7 +342,7 @@ T["de"] = dict(
         ['Mein Ergebnis ist schwarz, grau oder flau.',
          'Nachtfotos und Astro-Aufnahmen sind <em>linear</em>: das Licht, wie es gemessen wurde, und das sieht dunkel aus, bis es gestreckt wird. Klicken Sie auf <strong>Automatisch strecken</strong> (im Tab Panorama auch <strong>Automatische Belichtung</strong>). Eine Datei, gespeichert als <strong>Linear (zur Bearbeitung)</strong> (FITS, XISF, TIFF), sieht in gewöhnlichen Bildbetrachtern dunkel aus; das ist normal, sie ist für die Weiterbearbeitung gedacht. Für ein Bild zum Ansehen speichern Sie <strong>Gestreckt (zum Ansehen)</strong> oder JPEG / PNG. <strong>Ansicht</strong> → <strong>Wie gespeichert</strong> zeigt, was die Datei enthalten wird; siehe Speichern.'],
         ['Einige Fotos bleiben UNLINKED.',
-         'Prüfen Sie, ob sich jedes wirklich mit einem Nachbarn überlappt (um ein Drittel oder mehr). Fotos aus der Hand oder vom Handy: Wählen Sie die Vorgabe <strong>aus der Hand / Handy / innen</strong> und dann erneut <strong>Zuordnen</strong>. Bilder nur mit Himmel brauchen die RAW-Dateien und <strong>alle Paare</strong>: Dann werden sie anhand ihrer Sterne zugeordnet. Boden nahe der Kamera verschiebt sich zwischen den Aufnahmen (Parallaxe) und passt womöglich gar nicht. Mehr unter Fehlerbehebung; als letzter Ausweg <strong>nicht verbundene Bilder zeigen</strong> einschalten und die Bilder mit <strong>Strg+Ziehen</strong> platzieren.'],
+         'Prüfen Sie, ob sich jedes wirklich mit einem Nachbarn überlappt (um ein Drittel oder mehr). Fotos aus der Hand oder vom Handy: Wählen Sie die Vorgabe <strong>aus der Hand / Handy / innen</strong> und dann erneut <strong>Zuordnen</strong>. Bilder nur mit Himmel brauchen die RAW-Dateien und <strong>alle Paare</strong>: Dann werden sie anhand ihrer Sterne zugeordnet. Boden nahe der Kamera verschiebt sich zwischen den Aufnahmen (Parallaxe) und passt womöglich gar nicht. Mehr unter Fehlerbehebung. Zwei Fotos, die nicht zusammenfinden: Unter <strong>✚ Kontrollpunkte…</strong> (Zuordnen) klicken Sie in beiden auf denselben Punkt. Als letzter Ausweg <strong>nicht verbundene Bilder zeigen</strong> einschalten und die Bilder mit <strong>Strg+Ziehen</strong> platzieren.'],
         ['Mein Stack zeigt kleine farbige Striche oder Punkte.',
          'Hotpixel des Sensors: Das Ausrichten der Bilder an den Sternen zieht jedes zu einem kurzen roten, grünen oder blauen Strich. Am besten nehmen Sie Darks auf (gleiche Belichtung, ISO und Temperatur, mit Objektivdeckel) und fügen sie hinzu. Ohne Darks entfernt sie <strong>Hotpixel entfernen</strong> (Sterne stacken, unter den Light-Bildern).'],
         ['Es ist langsam oder der Speicher reicht nicht.',
@@ -458,7 +460,7 @@ T["es"] = dict(
         ['Mi resultado sale negro, gris o apagado.',
          'Las fotos nocturnas y las tomas astronómicas son <em>lineales</em>: la luz tal como se midió, que se ve oscura hasta que se estira. Haga clic en <strong>Estirado automático</strong> (en la pestaña Panorama también <strong>Exposición automática</strong>). Un archivo guardado como <strong>Lineal (para procesar)</strong> (FITS, XISF, TIFF) se ve oscuro en los visores normales; es normal, está pensado para seguir procesándolo. Para una imagen que mirar, guarde <strong>Estirada (para ver)</strong>, o JPEG / PNG. <strong>Vista</strong> → <strong>Como se guarda</strong> muestra lo que contendrá el archivo; vea Guardar.'],
         ['Algunas fotos se quedan UNLINKED.',
-         'Compruebe que cada una se solapa de verdad con una vecina (un tercio o más). Fotos a mano o con el móvil: elija el preajuste <strong>a mano / móvil / interiores</strong> y otra vez <strong>Emparejar</strong>. Las tomas solo de cielo necesitan los archivos RAW y <strong>todos los pares</strong>: así se emparejan por sus estrellas. El suelo cercano a la cámara se desplaza entre tomas (paralaje) y puede no emparejarse en absoluto. Más en Solución de problemas; como último recurso, active <strong>mostrar imágenes no enlazadas</strong> y colóquelas con <strong>Ctrl+arrastrar</strong>.'],
+         'Compruebe que cada una se solapa de verdad con una vecina (un tercio o más). Fotos a mano o con el móvil: elija el preajuste <strong>a mano / móvil / interiores</strong> y otra vez <strong>Emparejar</strong>. Las tomas solo de cielo necesitan los archivos RAW y <strong>todos los pares</strong>: así se emparejan por sus estrellas. El suelo cercano a la cámara se desplaza entre tomas (paralaje) y puede no emparejarse en absoluto. Dos fotos que no se unen: en <strong>✚ Puntos de control…</strong> (Emparejado) haga clic en el mismo punto de ambas. Más en Solución de problemas; como último recurso, active <strong>mostrar imágenes no enlazadas</strong> y colóquelas con <strong>Ctrl+arrastrar</strong>.'],
         ['Mi apilado muestra pequeños trazos o puntos de color.',
          'Los píxeles calientes del sensor: al alinear las tomas por las estrellas, cada uno se estira en un trazo corto rojo, verde o azul. Lo mejor: tomar darks (misma exposición, ISO y temperatura, con la tapa puesta) y añadirlos. Sin darks, <strong>Quitar los píxeles calientes</strong> (Apilado de estrellas, bajo las tomas de luz) los quita.'],
         ['Va lento o se queda sin memoria.',
@@ -576,7 +578,7 @@ T["fr"] = dict(
         ['Mon résultat est noir, gris ou terne.',
          "Les photos de nuit et les images astronomiques sont <em>linéaires</em> : la lumière telle que mesurée, qui paraît sombre tant qu'elle n'est pas étirée. Cliquez sur <strong>Étirement automatique</strong> (dans l'onglet Panorama, aussi <strong>Exposition automatique</strong>). Un fichier enregistré en <strong>Linéaire (pour traitement)</strong> (FITS, XISF, TIFF) paraît sombre dans les visionneuses ordinaires ; c'est normal, il est destiné à la suite du traitement. Pour une image à regarder, enregistrez en <strong>Étirée (pour la visualisation)</strong>, ou en JPEG / PNG. <strong>Vue</strong> → <strong>Tel qu'enregistré</strong> montre ce que contiendra le fichier ; voir Enregistrer."],
         ['Certaines photos restent UNLINKED.',
-         "Vérifiez que chacune recouvre vraiment une voisine (d'un tiers ou plus). Photos prises à main levée ou au téléphone : choisissez le préréglage <strong>à main levée / téléphone / intérieur</strong> puis à nouveau <strong>Apparier</strong>. Les images ne montrant que le ciel demandent les fichiers RAW et <strong>toutes les paires</strong> : elles sont alors appariées par leurs étoiles. Le sol proche de l'appareil se décale entre les prises (parallaxe) et peut ne pas s'apparier du tout. Plus dans Dépannage ; en dernier recours, activez <strong>montrer les images non reliées</strong> et placez-les avec <strong>Ctrl+glisser</strong>."],
+         "Vérifiez que chacune recouvre vraiment une voisine (d'un tiers ou plus). Photos prises à main levée ou au téléphone : choisissez le préréglage <strong>à main levée / téléphone / intérieur</strong> puis à nouveau <strong>Apparier</strong>. Les images ne montrant que le ciel demandent les fichiers RAW et <strong>toutes les paires</strong> : elles sont alors appariées par leurs étoiles. Le sol proche de l'appareil se décale entre les prises (parallaxe) et peut ne pas s'apparier du tout. Deux photos qui ne se relient pas : dans <strong>✚ Points de contrôle…</strong> (Appariement), cliquez sur le même point dans les deux. Plus dans Dépannage ; en dernier recours, activez <strong>montrer les images non reliées</strong> et placez-les avec <strong>Ctrl+glisser</strong>."],
         ['Mon empilement montre de petits traits ou points colorés.',
          "Les pixels chauds du capteur : aligner les images sur les étoiles étire chacun en un petit trait rouge, vert ou bleu. Le mieux : prendre des darks (même pose, ISO et température, bouchon sur l'objectif) et les ajouter. Sans darks, <strong>Retirer les pixels chauds</strong> (Empilement d'étoiles, sous les images de lumière) les retire."],
         ["C'est lent, ou la mémoire manque.",
@@ -694,7 +696,7 @@ T["pl"] = dict(
         ['Wynik jest czarny, szary albo mdły.',
          'Zdjęcia nocne i klatki astronomiczne są <em>liniowe</em>: światło takie, jak zostało zmierzone, które wygląda ciemno, dopóki się go nie rozciągnie. Kliknij <strong>Automatyczne rozciągnięcie</strong> (w karcie Panorama także <strong>Automatyczna ekspozycja</strong>). Plik zapisany jako <strong>Liniowy (do obróbki)</strong> (FITS, XISF, TIFF) wygląda ciemno w zwykłych przeglądarkach; to normalne, jest przeznaczony do dalszej obróbki. Obraz do oglądania zapisz jako <strong>Rozciągnięty (do oglądania)</strong> albo JPEG / PNG. <strong>Widok</strong> → <strong>Jak zostanie zapisany</strong> pokazuje, co znajdzie się w pliku; zobacz Zapisywanie.'],
         ['Niektóre zdjęcia zostają UNLINKED.',
-         'Sprawdź, czy każde naprawdę zachodzi na sąsiednie (o jedną trzecią lub więcej). Zdjęcia z ręki lub z telefonu: wybierz ustawienie <strong>z ręki / telefon / wnętrza</strong> i ponownie <strong>Dopasuj</strong>. Klatki z samym niebem potrzebują plików RAW i <strong>wszystkie pary</strong>: wtedy są dopasowywane po gwiazdach. Ziemia blisko aparatu przesuwa się między ujęciami (paralaksa) i może się wcale nie dopasować. Więcej w Rozwiązywaniu problemów; w ostateczności włącz <strong>pokaż niepołączone zdjęcia</strong> i umieść je przez <strong>Ctrl+przeciągnij</strong>.'],
+         'Sprawdź, czy każde naprawdę zachodzi na sąsiednie (o jedną trzecią lub więcej). Zdjęcia z ręki lub z telefonu: wybierz ustawienie <strong>z ręki / telefon / wnętrza</strong> i ponownie <strong>Dopasuj</strong>. Klatki z samym niebem potrzebują plików RAW i <strong>wszystkie pary</strong>: wtedy są dopasowywane po gwiazdach. Ziemia blisko aparatu przesuwa się między ujęciami (paralaksa) i może się wcale nie dopasować. Dwa zdjęcia, które się nie łączą: w <strong>✚ Punkty kontrolne…</strong> (Dopasowanie) kliknij ten sam punkt na obu. Więcej w Rozwiązywaniu problemów; w ostateczności włącz <strong>pokaż niepołączone zdjęcia</strong> i umieść je przez <strong>Ctrl+przeciągnij</strong>.'],
         ['Na stacku są małe kolorowe kreski lub kropki.',
          'Gorące piksele matrycy: wyrównanie klatek do gwiazd rozciąga każdy w krótką czerwoną, zieloną lub niebieską kreskę. Najlepiej zrób darki (ta sama ekspozycja, ISO i temperatura, z zakrytym obiektywem) i dodaj je. Bez darków usuwa je <strong>Usuń gorące piksele</strong> (Stackowanie gwiazd, pod klatkami light).'],
         ['Działa wolno albo brakuje pamięci.',
@@ -747,6 +749,49 @@ REDIRECT = """<script>
 })();
 </script>""" % json.dumps([l for l in LANGS if l != "en"])
 
+# News, newest first: (key, ISO date, date as written, title, text). Texts may use
+# {beta}, {issues} and the other links. The "beta" item shows only with NEWS_BETA.
+NEWS = {
+    "en": dict(nav_news="News", news_h2="News", news=[
+        ("beta", "2026-12-23", "23 December 2026", "v0.5.0-beta1: the test version of v0.5",
+         'The biggest update of PanoStitch so far is ready for testing: a simpler window with Day and Night modes, plate solving and a sky grid with constellations, satellite trails and hot pixels taken out, narrowband stacking, Red night, new finishing tools and the <code>panocli</code> command line. <a href="{beta}">Download the beta</a> (marked <em>Pre-release</em>); what is new is listed <a href="#new">below</a>. v0.4.7 stays the stable release until v0.5.0 is out. Please report anything that goes wrong on <a href="{issues}">GitHub</a>.'),
+        ("site", "2026-12-16", "16 December 2026", "The website is up",
+         'PanoStitch has a home of its own: what it does, screenshots, the download for your system and the manual, in six languages.'),
+    ]),
+    "cs": dict(nav_news="Aktuality", news_h2="Aktuality", news=[
+        ("beta", "2026-12-23", "23. prosince 2026", "v0.5.0-beta1: testovací verze v0.5",
+         'Největší aktualizace PanoStitche je připravená k testování: jednodušší okno s režimy Den a Noc, určení polohy na obloze a mřížka oblohy se souhvězdími, odstranění stop satelitů a horkých pixelů, skládání úzkopásmových filtrů, Červená noc, nové nástroje na úpravy a příkazová řádka <code>panocli</code>. <a href="{beta}">Stáhněte si betaverzi</a> (označenou <em>Pre-release</em>); novinky jsou vypsané <a href="#new">níže</a>. Stabilní verzí zůstává v0.4.7, dokud nevyjde v0.5.0. Co nefunguje, nahlaste prosím na <a href="{issues}">GitHubu</a>.'),
+        ("site", "2026-12-16", "16. prosince 2026", "Web je spuštěný",
+         'PanoStitch má vlastní stránky: co umí, snímky obrazovky, stažení pro váš systém a návod, v šesti jazycích.'),
+    ]),
+    "de": dict(nav_news="Neuigkeiten", news_h2="Neuigkeiten", news=[
+        ("beta", "2026-12-23", "23. Dezember 2026", "v0.5.0-beta1: die Testversion von v0.5",
+         'Das bisher größte Update von PanoStitch ist bereit zum Testen: ein einfacheres Fenster mit den Modi Tag und Nacht, Astrometrie und ein Himmelsgitter mit Sternbildern, Satellitenspuren und Hotpixel entfernt, Schmalband-Stacking, Rote Nacht, neue Werkzeuge für die Bearbeitung und die Kommandozeile <code>panocli</code>. <a href="{beta}">Laden Sie die Beta herunter</a> (als <em>Pre-release</em> markiert); die Neuerungen stehen <a href="#new">weiter unten</a>. Bis v0.5.0 erscheint, bleibt v0.4.7 die stabile Version. Bitte melden Sie alles, was schiefgeht, auf <a href="{issues}">GitHub</a>.'),
+        ("site", "2026-12-16", "16. Dezember 2026", "Die Website ist online",
+         'PanoStitch hat ein eigenes Zuhause: was es kann, Bildschirmfotos, der Download für Ihr System und das Handbuch, in sechs Sprachen.'),
+    ]),
+    "es": dict(nav_news="Noticias", news_h2="Noticias", news=[
+        ("beta", "2026-12-23", "23 de diciembre de 2026", "v0.5.0-beta1: la versión de prueba de la v0.5",
+         'La mayor actualización de PanoStitch hasta ahora está lista para probar: una ventana más sencilla con los modos Día y Noche, astrometría y una cuadrícula celeste con constelaciones, estelas de satélites y píxeles calientes eliminados, apilado de banda estrecha, Noche roja, nuevas herramientas de revelado y la línea de órdenes <code>panocli</code>. <a href="{beta}">Descargue la beta</a> (marcada como <em>Pre-release</em>); las novedades están <a href="#new">más abajo</a>. La v0.4.7 sigue siendo la versión estable hasta que salga la v0.5.0. Informe de lo que falle en <a href="{issues}">GitHub</a>.'),
+        ("site", "2026-12-16", "16 de diciembre de 2026", "La web ya está en línea",
+         'PanoStitch tiene su propia casa: lo que hace, capturas de pantalla, la descarga para su sistema y el manual, en seis idiomas.'),
+    ]),
+    "fr": dict(nav_news="Actualités", news_h2="Actualités", news=[
+        ("beta", "2026-12-23", "23 décembre 2026", "v0.5.0-beta1 : la version de test de la v0.5",
+         "La plus grande mise à jour de PanoStitch à ce jour est prête à être testée : une fenêtre plus simple avec les modes Jour et Nuit, l'astrométrie et une grille du ciel avec les constellations, les traces de satellites et les pixels chauds retirés, l'empilement en bande étroite, Nuit rouge, de nouveaux outils de finition et la ligne de commande <code>panocli</code>. <a href=\"{beta}\">Téléchargez la bêta</a> (marquée <em>Pre-release</em>) ; les nouveautés sont <a href=\"#new\">plus bas</a>. La v0.4.7 reste la version stable jusqu'à la sortie de la v0.5.0. Signalez ce qui ne va pas sur <a href=\"{issues}\">GitHub</a>."),
+        ("site", "2026-12-16", "16 décembre 2026", "Le site est en ligne",
+         "PanoStitch a sa propre maison : ce qu'il fait, des captures d'écran, le téléchargement pour votre système et le manuel, en six langues."),
+    ]),
+    "pl": dict(nav_news="Aktualności", news_h2="Aktualności", news=[
+        ("beta", "2026-12-23", "23 grudnia 2026", "v0.5.0-beta1: wersja testowa v0.5",
+         'Największa jak dotąd aktualizacja PanoStitch jest gotowa do testów: prostsze okno z trybami Dzień i Noc, astrometria i siatka nieba z gwiazdozbiorami, usuwanie śladów satelitów i gorących pikseli, stackowanie wąskopasmowe, Czerwona noc, nowe narzędzia do obróbki i wiersz poleceń <code>panocli</code>. <a href="{beta}">Pobierz wersję beta</a> (oznaczoną <em>Pre-release</em>); nowości są opisane <a href="#new">niżej</a>. Do wydania v0.5.0 wersją stabilną pozostaje v0.4.7. Zgłoś, co nie działa, na <a href="{issues}">GitHubie</a>.'),
+        ("site", "2026-12-16", "16 grudnia 2026", "Strona jest już w sieci",
+         'PanoStitch ma własny dom: co potrafi, zrzuty ekranu, pobieranie dla Twojego systemu i podręcznik, w sześciu językach.'),
+    ]),
+}
+for _l, _v in NEWS.items():
+    T[_l].update(_v)
+
 
 def french_spaces(s):
     # French puts a no-break space before : ; ! ? and inside « ».
@@ -762,6 +807,16 @@ def news_html(pairs, indent="        "):
     return "\n".join(f"{indent}<div class=\"new\">\n{indent}  <h3>{h}</h3>\n{indent}  <p>{p}</p>\n{indent}</div>" for h, p in pairs)
 
 
+def posts_html(items, links, indent="      "):
+    # Newest first; the beta's announcement only once it is out.
+    out = []
+    for key, iso, date, title, text in items:
+        if key == "beta" and not NEWS_BETA:
+            continue
+        out.append(f'{indent}<article class="post">\n{indent}  <time datetime="{iso}">{date}</time>\n{indent}  <h3>{title}</h3>\n{indent}  <p>{text.format(**links)}</p>\n{indent}</article>')
+    return "\n".join(out)
+
+
 def faq_html(pairs, indent="      "):
     # Questions that open on a click (no script needed; find-in-page opens them too).
     return "\n".join(f"{indent}<details>\n{indent}  <summary>{q}</summary>\n{indent}  <p>{a}</p>\n{indent}</details>" for q, a in pairs)
@@ -771,7 +826,7 @@ def build(lang):
     t = dict(T[lang])
     links = dict(gh=REPO, issues=REPO + "/issues", beta=f"{REPO}/releases" if BETA_LIST else f"{REPO}/releases/tag/{BETA}", changes=f"{REPO}/blob/{TAG}/CHANGELOG.md", wiki=REPO + "/wiki/FAQ")
     for k, v in t.items():
-        if k in ("faq", "new"):
+        if k in ("faq", "new", "news"):
             continue  # pairs of plain HTML, no links to fill in
         if isinstance(v, list):
             t[k] = [p.format(**links) for p in v]
@@ -793,7 +848,7 @@ def build(lang):
         t, lang=lang, locale=LOCALE[lang], url=page(lang), root=root, home=rel(lang),
         alternates=alternates, lang_links=lang_links, manual_links=manual_links,
         redirect=REDIRECT if lang == "en" else "",
-        why_p=paras(t["why_p"]), help_p=paras(t["help_p"]), faq=faq_html(t["faq"]), new=news_html(t["new"]),
+        why_p=paras(t["why_p"]), help_p=paras(t["help_p"]), faq=faq_html(t["faq"]), new=news_html(t["new"]), news=posts_html(t["news"], links),
         win=paras(t["win"], "          "), mac=paras(t["mac"], "          "), linux=paras(t["linux"], "          "),
         js=json.dumps(t["js"], ensure_ascii=False),
     )

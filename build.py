@@ -16,9 +16,9 @@ TAG = "v0.4.7"
 # The test version the "New in v0.5" section and the FAQ point to.
 BETA = "v0.5.0-beta1"
 # True until the beta's release page exists: link the list of releases instead.
-BETA_LIST = True
+BETA_LIST = False
 # True once the beta is out: the News section announces it.
-NEWS_BETA = False
+NEWS_BETA = True
 
 LANGS = ["en", "cs", "de", "es", "fr", "pl"]
 NAMES = {"en": "English", "cs": "Česky", "de": "Deutsch", "es": "Español", "fr": "Français", "pl": "Polski"}

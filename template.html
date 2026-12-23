@@ -50,7 +50,7 @@
         <p class="lead">{{lead}}</p>
         <div class="dl">
           <div class="dl-pick">
-            <a class="btn primary" id="dl-main" href="https://github.com/AstroGibbon363/panostitch/releases/latest">{{btn_download}}</a>
+            <a class="btn primary" id="dl-main" href="https://github.com/AstroGibbon363/panostitch/releases/tag/{{tag}}">{{btn_download}}</a>
             <p class="dl-note" id="dl-note">{{dl_note}}</p>
             <a class="btn" id="dl-nightly" href="https://github.com/AstroGibbon363/panostitch/releases/tag/nightly" hidden>{{btn_nightly}}</a>
             <p class="dl-note" id="dl-nightly-note" hidden></p>
@@ -172,7 +172,7 @@
 {{linux}}
         </div>
       </div>
-      <p class="all-dl"><a class="btn primary" href="https://github.com/AstroGibbon363/panostitch/releases/latest">{{btn_all}}</a>
+      <p class="all-dl"><a class="btn primary" href="https://github.com/AstroGibbon363/panostitch/releases">{{btn_all}}</a>
         <a class="btn" href="https://github.com/AstroGibbon363/panostitch/releases/tag/nightly">{{btn_nightly}}</a></p>
       <p class="intro">{{nightly_p}}</p>
     </div>
@@ -220,7 +220,7 @@ document.querySelectorAll(".langs-top a").forEach(function (a) {
   a.addEventListener("click", function () { try { localStorage.setItem("lang", a.hreflang); } catch (e) {} });
 });
 // Point the download buttons at the files for the visitor's system: the
-// stable release on top, the nightly build under it. Without JavaScript, or
+// release named in build.py (TAG) on top, the nightly build under it. Without JavaScript, or
 // if GitHub doesn't answer, the first stays a link to the releases page.
 (function () {
   var T = {{js}};
@@ -231,13 +231,17 @@ document.querySelectorAll(".langs-top a").forEach(function (a) {
   var api = "https://api.github.com/repos/AstroGibbon363/panostitch/releases/";
   var get = function (u) { return fetch(api + u).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); };
   var mine = function (rel) { return os && (rel.assets || []).filter(function (a) { return a.name.indexOf("-" + os) !== -1; })[0]; };
-  get("latest").then(function (rel) {
+  // If that release has no file for this system yet (e.g. its Mac build is
+  // missing), offer the newest stable release instead.
+  get("tags/" + T.tag).then(function (rel) {
+    return mine(rel) || !os ? rel : get("latest");
+  }).then(function (rel) {
     var v = rel.tag_name || "";
     var main = document.getElementById("dl-main"), asset = mine(rel);
     if (asset) {
       main.href = asset.browser_download_url;
       main.textContent = T.dl.replace("{v}", v).replace("{os}", label);
-      document.getElementById("dl-note").innerHTML = T.note
+      document.getElementById("dl-note").innerHTML = (rel.prerelease ? T.note_beta : T.note)
         .replace("{mb}", Math.round(asset.size / 1048576)).replace("{url}", rel.html_url);
     } else if (v) {
       main.textContent = T.dlv.replace("{v}", v);

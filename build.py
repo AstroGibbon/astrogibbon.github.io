@@ -11,8 +11,9 @@ import re
 
 SITE = "https://astrogibbon.github.io/"
 REPO = "https://github.com/AstroGibbon363/panostitch"
-# The released version the manual and changelog links show (main may lag behind).
-TAG = "v0.4.7"
+# The version the download buttons, the manual and the changelog links point to
+# (main may lag behind). The newest stable release stays on the releases page.
+TAG = "v0.5.0-beta1"
 # The test version the "New in v0.5" section and the FAQ point to.
 BETA = "v0.5.0-beta1"
 # True until the beta's release page exists: link the list of releases instead.
@@ -121,7 +122,7 @@ T["en"] = dict(
          'Yes: <code>panocli</code> does what the tabs do from a terminal (<code>panocli --help</code>), and <code>panocli run</code> runs a project saved in the window again, e.g. on other photos. See Use without the window.'],
     ],
     nav_new='New', new_h2='New in v0.5',
-    new_intro='v0.5 is being tested now: try the <a href="{beta}">v0.5.0-beta1 test version</a> and report what goes wrong on <a href="{issues}">GitHub</a>. v0.4.7 stays the stable release until v0.5.0 is out.',
+    new_intro='v0.5 is being tested now: the download buttons give the <a href="{beta}">v0.5.0-beta1 test version</a>; please report what goes wrong on <a href="{issues}">GitHub</a>. The last stable version, v0.4.7, is still on the <a href="{releases}">releases page</a>.',
     new=[
         ['A simpler window',
          '<strong>☀ Day / ★ Night</strong> at the top right: Day hides the tools for the night sky. Rarely needed settings wait under <strong>Advanced ▸</strong>, and a welcome window and a short tour of each tab help at the start.'],
@@ -143,6 +144,7 @@ T["en"] = dict(
     btn_nightly='Nightly build', nightly_p='Nightly builds are made from the newest code after every change that passes the tests: the newest features and fixes first, but nobody has tried them by hand yet. For everyday use, take the stable release.',
     js=dict(dl="Download {v} for {os}", dlv="Download {v}",
             note="Stable release · {mb} MB zip · <a href=\"{url}\">other systems and what's new</a>",
+            note_beta="Test version (beta) · {mb} MB zip · <a href=\"{url}\">other systems and what's new</a>",
             nightly="Nightly build for {os}", nightly_note="Nightly build: newest code, built {date}; less tested · <a href=\"{url}\">all systems</a>"),
 )
 
@@ -241,7 +243,7 @@ T["cs"] = dict(
          'Ano: <code>panocli</code> dělá z terminálu to, co karty (<code>panocli --help</code>), a <code>panocli run</code> znovu spustí projekt uložený v okně, třeba na jiných fotkách. Viz Použití bez okna.'],
     ],
     nav_new='Novinky', new_h2='Novinky ve verzi 0.5',
-    new_intro='Verze 0.5 se právě testuje: vyzkoušejte <a href="{beta}">testovací verzi v0.5.0-beta1</a> a co nefunguje, nahlaste na <a href="{issues}">GitHubu</a>. Stabilní verzí zůstává v0.4.7, dokud nevyjde v0.5.0.',
+    new_intro='Verze 0.5 se právě testuje: tlačítka ke stažení nabízejí <a href="{beta}">testovací verzi v0.5.0-beta1</a>; co nefunguje, nahlaste prosím na <a href="{issues}">GitHubu</a>. Poslední stabilní verze v0.4.7 je dál na <a href="{releases}">stránce vydání</a>.',
     new=[
         ['Jednodušší okno',
          '<strong>☀ Den / ★ Noc</strong> vpravo nahoře: Den skryje nástroje pro noční oblohu. Málokdy potřebná nastavení čekají pod <strong>Pokročilé ▸</strong> a na začátku pomůže uvítací okno a krátká prohlídka každé karty.'],
@@ -263,6 +265,7 @@ T["cs"] = dict(
     btn_nightly='Noční verze', nightly_p='Noční verze vzniká z nejnovějšího kódu po každé změně, která projde testy: novinky a opravy jsou v ní hned, ale ještě je nikdo nevyzkoušel ručně. Na běžnou práci si stáhněte stabilní verzi.',
     js=dict(dl="Stáhnout {v} pro {os}", dlv="Stáhnout {v}",
             note="Stabilní verze · ZIP, {mb} MB · <a href=\"{url}\">další systémy a novinky</a>",
+            note_beta="Testovací verze (beta) · ZIP, {mb} MB · <a href=\"{url}\">další systémy a novinky</a>",
             nightly="Noční verze pro {os}", nightly_note="Noční verze: nejnovější kód, sestavená {date}; méně vyzkoušená · <a href=\"{url}\">všechny systémy</a>"),
 )
 
@@ -361,7 +364,7 @@ T["de"] = dict(
          'Ja: <code>panocli</code> erledigt im Terminal, was die Tabs tun (<code>panocli --help</code>), und <code>panocli run</code> führt ein im Fenster gespeichertes Projekt erneut aus, etwa mit anderen Fotos. Siehe Verwendung ohne Fenster.'],
     ],
     nav_new='Neu', new_h2='Neu in v0.5',
-    new_intro='v0.5 wird gerade getestet: Probieren Sie die <a href="{beta}">Testversion v0.5.0-beta1</a> aus und melden Sie, was schiefgeht, auf <a href="{issues}">GitHub</a>. Bis v0.5.0 erscheint, bleibt v0.4.7 die stabile Version.',
+    new_intro='v0.5 wird gerade getestet: Die Download-Buttons führen zur <a href="{beta}">Testversion v0.5.0-beta1</a>; bitte melden Sie, was schiefgeht, auf <a href="{issues}">GitHub</a>. Die letzte stabile Version, v0.4.7, gibt es weiterhin auf der <a href="{releases}">Release-Seite</a>.',
     new=[
         ['Ein einfacheres Fenster',
          '<strong>☀ Tag / ★ Nacht</strong> oben rechts: Tag blendet die Werkzeuge für den Nachthimmel aus. Selten gebrauchte Einstellungen warten unter <strong>Erweitert ▸</strong>, und ein Willkommensfenster und eine kurze Tour durch jeden Tab helfen beim Einstieg.'],
@@ -383,6 +386,7 @@ T["de"] = dict(
     btn_nightly='Nightly-Build', nightly_p='Nightly-Builds entstehen aus dem neuesten Code nach jeder Änderung, die die Tests besteht: die neuesten Funktionen und Korrekturen zuerst, aber noch von niemandem von Hand ausprobiert. Für die tägliche Arbeit nehmen Sie die stabile Version.',
     js=dict(dl="{v} für {os} herunterladen", dlv="{v} herunterladen",
             note="Stabile Version · ZIP, {mb} MB · <a href=\"{url}\">andere Systeme und Neuigkeiten</a>",
+            note_beta="Testversion (Beta) · ZIP, {mb} MB · <a href=\"{url}\">andere Systeme und Neuigkeiten</a>",
             nightly="Nightly-Build für {os}", nightly_note="Nightly-Build: neuester Code, erstellt am {date}; weniger getestet · <a href=\"{url}\">alle Systeme</a>"),
 )
 
@@ -481,7 +485,7 @@ T["es"] = dict(
          'Sí: <code>panocli</code> hace desde un terminal lo que hacen las pestañas (<code>panocli --help</code>), y <code>panocli run</code> vuelve a ejecutar un proyecto guardado en la ventana, por ejemplo con otras fotos. Vea Uso sin la ventana.'],
     ],
     nav_new='Novedades', new_h2='Novedades de la v0.5',
-    new_intro='La v0.5 se está probando ahora: pruebe la <a href="{beta}">versión de prueba v0.5.0-beta1</a> e informe de lo que falle en <a href="{issues}">GitHub</a>. La v0.4.7 sigue siendo la versión estable hasta que salga la v0.5.0.',
+    new_intro='La v0.5 se está probando ahora: los botones de descarga llevan a la <a href="{beta}">versión de prueba v0.5.0-beta1</a>; informe de lo que falle en <a href="{issues}">GitHub</a>. La última versión estable, v0.4.7, sigue en la <a href="{releases}">página de versiones</a>.',
     new=[
         ['Una ventana más sencilla',
          '<strong>☀ Día / ★ Noche</strong> arriba a la derecha: Día oculta las herramientas para el cielo nocturno. Los ajustes que rara vez se necesitan esperan en <strong>Avanzado ▸</strong>, y una ventana de bienvenida y un breve recorrido por cada pestaña ayudan al empezar.'],
@@ -503,6 +507,7 @@ T["es"] = dict(
     btn_nightly='Versión nightly', nightly_p='Las versiones nightly se generan con el código más reciente tras cada cambio que pasa las pruebas: las novedades y correcciones llegan antes, pero nadie las ha probado a mano todavía. Para el uso diario, descargue la versión estable.',
     js=dict(dl="Descargar {v} para {os}", dlv="Descargar {v}",
             note="Versión estable · ZIP de {mb} MB · <a href=\"{url}\">otros sistemas y novedades</a>",
+            note_beta="Versión de prueba (beta) · ZIP de {mb} MB · <a href=\"{url}\">otros sistemas y novedades</a>",
             nightly="Versión nightly para {os}", nightly_note="Versión nightly: el código más reciente, generada el {date}; menos probada · <a href=\"{url}\">todos los sistemas</a>"),
 )
 
@@ -601,7 +606,7 @@ T["fr"] = dict(
          "Oui : <code>panocli</code> fait depuis un terminal ce que font les onglets (<code>panocli --help</code>), et <code>panocli run</code> relance un projet enregistré dans la fenêtre, par exemple sur d'autres photos. Voir Utilisation sans la fenêtre."],
     ],
     nav_new='Nouveautés', new_h2='Nouveautés de la v0.5',
-    new_intro='La v0.5 est en test : essayez la <a href="{beta}">version de test v0.5.0-beta1</a> et signalez ce qui ne va pas sur <a href="{issues}">GitHub</a>. La v0.4.7 reste la version stable jusqu\'à la sortie de la v0.5.0.',
+    new_intro='La v0.5 est en test : les boutons de téléchargement mènent à la <a href="{beta}">version de test v0.5.0-beta1</a> ; signalez ce qui ne va pas sur <a href="{issues}">GitHub</a>. La dernière version stable, la v0.4.7, reste disponible sur la <a href="{releases}">page des versions</a>.',
     new=[
         ['Une fenêtre plus simple',
          "<strong>☀ Jour / ★ Nuit</strong> en haut à droite : Jour masque les outils pour le ciel nocturne. Les réglages rarement utiles attendent sous <strong>Avancé ▸</strong>, et une fenêtre d'accueil et une courte visite de chaque onglet aident au début."],
@@ -623,6 +628,7 @@ T["fr"] = dict(
     btn_nightly='Version nightly', nightly_p="Les versions nightly sont construites à partir du code le plus récent après chaque modification qui passe les tests : les nouveautés et corrections arrivent d'abord là, mais personne ne les a encore essayées à la main. Pour un usage courant, prenez la version stable.",
     js=dict(dl="Télécharger {v} pour {os}", dlv="Télécharger {v}",
             note="Version stable · ZIP de {mb} Mo · <a href=\"{url}\">autres systèmes et nouveautés</a>",
+            note_beta="Version de test (bêta) · ZIP de {mb} Mo · <a href=\"{url}\">autres systèmes et nouveautés</a>",
             nightly="Version nightly pour {os}", nightly_note="Version nightly : le code le plus récent, construite le {date} ; moins testée · <a href=\"{url}\">tous les systèmes</a>"),
 )
 
@@ -721,7 +727,7 @@ T["pl"] = dict(
          'Tak: <code>panocli</code> robi z terminala to, co karty (<code>panocli --help</code>), a <code>panocli run</code> ponownie uruchamia projekt zapisany w oknie, np. na innych zdjęciach. Zobacz Użycie bez okna.'],
     ],
     nav_new='Nowości', new_h2='Nowości w v0.5',
-    new_intro='Wersja 0.5 jest teraz testowana: wypróbuj <a href="{beta}">wersję testową v0.5.0-beta1</a> i zgłoś, co nie działa, na <a href="{issues}">GitHubie</a>. Do wydania v0.5.0 wersją stabilną pozostaje v0.4.7.',
+    new_intro='Wersja 0.5 jest teraz testowana: przyciski pobierania prowadzą do <a href="{beta}">wersji testowej v0.5.0-beta1</a>; zgłoś, co nie działa, na <a href="{issues}">GitHubie</a>. Ostatnia stabilna wersja, v0.4.7, jest nadal na <a href="{releases}">stronie wydań</a>.',
     new=[
         ['Prostsze okno',
          '<strong>☀ Dzień / ★ Noc</strong> w prawym górnym rogu: Dzień ukrywa narzędzia do nocnego nieba. Rzadko potrzebne ustawienia czekają w <strong>Zaawansowane ▸</strong>, a na początku pomagają okno powitalne i krótka wycieczka po każdej karcie.'],
@@ -743,6 +749,7 @@ T["pl"] = dict(
     btn_nightly='Wersja nightly', nightly_p='Wersje nightly powstają z najnowszego kodu po każdej zmianie, która przejdzie testy: nowości i poprawki trafiają tam najpierw, ale nikt ich jeszcze nie sprawdził ręcznie. Do codziennej pracy pobierz wersję stabilną.',
     js=dict(dl="Pobierz {v} dla {os}", dlv="Pobierz {v}",
             note="Wersja stabilna · ZIP, {mb} MB · <a href=\"{url}\">inne systemy i nowości</a>",
+            note_beta="Wersja testowa (beta) · ZIP, {mb} MB · <a href=\"{url}\">inne systemy i nowości</a>",
             nightly="Wersja nightly dla {os}", nightly_note="Wersja nightly: najnowszy kod, zbudowana {date}; mniej przetestowana · <a href=\"{url}\">wszystkie systemy</a>"),
 )
 
@@ -766,37 +773,37 @@ REDIRECT = """<script>
 NEWS = {
     "en": dict(nav_news="News", news_h2="News", news=[
         ("beta", "2026-12-23", "23 December 2026", "v0.5.0-beta1: the test version of v0.5",
-         'The biggest update of PanoStitch so far is ready for testing: a simpler window with Day and Night modes, plate solving and a sky grid with constellations, satellite trails and hot pixels taken out, narrowband stacking, Red night, new finishing tools and the <code>panocli</code> command line. <a href="{beta}">Download the beta</a> (marked <em>Pre-release</em>); what is new is listed <a href="#new">below</a>. v0.4.7 stays the stable release until v0.5.0 is out. Please report anything that goes wrong on <a href="{issues}">GitHub</a>.'),
+         'The biggest update of PanoStitch so far is ready for testing: a simpler window with Day and Night modes, plate solving and a sky grid with constellations, satellite trails and hot pixels taken out, narrowband stacking, Red night, new finishing tools and the <code>panocli</code> command line. <a href="{beta}">Download the beta</a> (marked <em>Pre-release</em>); what is new is listed <a href="#new">below</a>. The last stable version, v0.4.7, is still on the <a href="{releases}">releases page</a>. Please report anything that goes wrong on <a href="{issues}">GitHub</a>.'),
         ("site", "2026-12-16", "16 December 2026", "The website is up",
          'PanoStitch has a home of its own: what it does, screenshots, the download for your system and the manual, in six languages.'),
     ]),
     "cs": dict(nav_news="Aktuality", news_h2="Aktuality", news=[
         ("beta", "2026-12-23", "23. prosince 2026", "v0.5.0-beta1: testovací verze v0.5",
-         'Největší aktualizace PanoStitche je připravená k testování: jednodušší okno s režimy Den a Noc, určení polohy na obloze a mřížka oblohy se souhvězdími, odstranění stop satelitů a horkých pixelů, skládání úzkopásmových filtrů, Červená noc, nové nástroje na úpravy a příkazová řádka <code>panocli</code>. <a href="{beta}">Stáhněte si betaverzi</a> (označenou <em>Pre-release</em>); novinky jsou vypsané <a href="#new">níže</a>. Stabilní verzí zůstává v0.4.7, dokud nevyjde v0.5.0. Co nefunguje, nahlaste prosím na <a href="{issues}">GitHubu</a>.'),
+         'Největší aktualizace PanoStitche je připravená k testování: jednodušší okno s režimy Den a Noc, určení polohy na obloze a mřížka oblohy se souhvězdími, odstranění stop satelitů a horkých pixelů, skládání úzkopásmových filtrů, Červená noc, nové nástroje na úpravy a příkazová řádka <code>panocli</code>. <a href="{beta}">Stáhněte si betaverzi</a> (označenou <em>Pre-release</em>); novinky jsou vypsané <a href="#new">níže</a>. Poslední stabilní verze v0.4.7 je dál na <a href="{releases}">stránce vydání</a>. Co nefunguje, nahlaste prosím na <a href="{issues}">GitHubu</a>.'),
         ("site", "2026-12-16", "16. prosince 2026", "Web je spuštěný",
          'PanoStitch má vlastní stránky: co umí, snímky obrazovky, stažení pro váš systém a návod, v šesti jazycích.'),
     ]),
     "de": dict(nav_news="Neuigkeiten", news_h2="Neuigkeiten", news=[
         ("beta", "2026-12-23", "23. Dezember 2026", "v0.5.0-beta1: die Testversion von v0.5",
-         'Das bisher größte Update von PanoStitch ist bereit zum Testen: ein einfacheres Fenster mit den Modi Tag und Nacht, Astrometrie und ein Himmelsgitter mit Sternbildern, Satellitenspuren und Hotpixel entfernt, Schmalband-Stacking, Rote Nacht, neue Werkzeuge für die Bearbeitung und die Kommandozeile <code>panocli</code>. <a href="{beta}">Laden Sie die Beta herunter</a> (als <em>Pre-release</em> markiert); die Neuerungen stehen <a href="#new">weiter unten</a>. Bis v0.5.0 erscheint, bleibt v0.4.7 die stabile Version. Bitte melden Sie alles, was schiefgeht, auf <a href="{issues}">GitHub</a>.'),
+         'Das bisher größte Update von PanoStitch ist bereit zum Testen: ein einfacheres Fenster mit den Modi Tag und Nacht, Astrometrie und ein Himmelsgitter mit Sternbildern, Satellitenspuren und Hotpixel entfernt, Schmalband-Stacking, Rote Nacht, neue Werkzeuge für die Bearbeitung und die Kommandozeile <code>panocli</code>. <a href="{beta}">Laden Sie die Beta herunter</a> (als <em>Pre-release</em> markiert); die Neuerungen stehen <a href="#new">weiter unten</a>. Die letzte stabile Version, v0.4.7, gibt es weiterhin auf der <a href="{releases}">Release-Seite</a>. Bitte melden Sie alles, was schiefgeht, auf <a href="{issues}">GitHub</a>.'),
         ("site", "2026-12-16", "16. Dezember 2026", "Die Website ist online",
          'PanoStitch hat ein eigenes Zuhause: was es kann, Bildschirmfotos, der Download für Ihr System und das Handbuch, in sechs Sprachen.'),
     ]),
     "es": dict(nav_news="Noticias", news_h2="Noticias", news=[
         ("beta", "2026-12-23", "23 de diciembre de 2026", "v0.5.0-beta1: la versión de prueba de la v0.5",
-         'La mayor actualización de PanoStitch hasta ahora está lista para probar: una ventana más sencilla con los modos Día y Noche, astrometría y una cuadrícula celeste con constelaciones, estelas de satélites y píxeles calientes eliminados, apilado de banda estrecha, Noche roja, nuevas herramientas de revelado y la línea de órdenes <code>panocli</code>. <a href="{beta}">Descargue la beta</a> (marcada como <em>Pre-release</em>); las novedades están <a href="#new">más abajo</a>. La v0.4.7 sigue siendo la versión estable hasta que salga la v0.5.0. Informe de lo que falle en <a href="{issues}">GitHub</a>.'),
+         'La mayor actualización de PanoStitch hasta ahora está lista para probar: una ventana más sencilla con los modos Día y Noche, astrometría y una cuadrícula celeste con constelaciones, estelas de satélites y píxeles calientes eliminados, apilado de banda estrecha, Noche roja, nuevas herramientas de revelado y la línea de órdenes <code>panocli</code>. <a href="{beta}">Descargue la beta</a> (marcada como <em>Pre-release</em>); las novedades están <a href="#new">más abajo</a>. La última versión estable, v0.4.7, sigue en la <a href="{releases}">página de versiones</a>. Informe de lo que falle en <a href="{issues}">GitHub</a>.'),
         ("site", "2026-12-16", "16 de diciembre de 2026", "La web ya está en línea",
          'PanoStitch tiene su propia casa: lo que hace, capturas de pantalla, la descarga para su sistema y el manual, en seis idiomas.'),
     ]),
     "fr": dict(nav_news="Actualités", news_h2="Actualités", news=[
         ("beta", "2026-12-23", "23 décembre 2026", "v0.5.0-beta1 : la version de test de la v0.5",
-         "La plus grande mise à jour de PanoStitch à ce jour est prête à être testée : une fenêtre plus simple avec les modes Jour et Nuit, l'astrométrie et une grille du ciel avec les constellations, les traces de satellites et les pixels chauds retirés, l'empilement en bande étroite, Nuit rouge, de nouveaux outils de finition et la ligne de commande <code>panocli</code>. <a href=\"{beta}\">Téléchargez la bêta</a> (marquée <em>Pre-release</em>) ; les nouveautés sont <a href=\"#new\">plus bas</a>. La v0.4.7 reste la version stable jusqu'à la sortie de la v0.5.0. Signalez ce qui ne va pas sur <a href=\"{issues}\">GitHub</a>."),
+         "La plus grande mise à jour de PanoStitch à ce jour est prête à être testée : une fenêtre plus simple avec les modes Jour et Nuit, l'astrométrie et une grille du ciel avec les constellations, les traces de satellites et les pixels chauds retirés, l'empilement en bande étroite, Nuit rouge, de nouveaux outils de finition et la ligne de commande <code>panocli</code>. <a href=\"{beta}\">Téléchargez la bêta</a> (marquée <em>Pre-release</em>) ; les nouveautés sont <a href=\"#new\">plus bas</a>. La dernière version stable, la v0.4.7, reste disponible sur la <a href=\"{releases}\">page des versions</a>. Signalez ce qui ne va pas sur <a href=\"{issues}\">GitHub</a>."),
         ("site", "2026-12-16", "16 décembre 2026", "Le site est en ligne",
          "PanoStitch a sa propre maison : ce qu'il fait, des captures d'écran, le téléchargement pour votre système et le manuel, en six langues."),
     ]),
     "pl": dict(nav_news="Aktualności", news_h2="Aktualności", news=[
         ("beta", "2026-12-23", "23 grudnia 2026", "v0.5.0-beta1: wersja testowa v0.5",
-         'Największa jak dotąd aktualizacja PanoStitch jest gotowa do testów: prostsze okno z trybami Dzień i Noc, astrometria i siatka nieba z gwiazdozbiorami, usuwanie śladów satelitów i gorących pikseli, stackowanie wąskopasmowe, Czerwona noc, nowe narzędzia do obróbki i wiersz poleceń <code>panocli</code>. <a href="{beta}">Pobierz wersję beta</a> (oznaczoną <em>Pre-release</em>); nowości są opisane <a href="#new">niżej</a>. Do wydania v0.5.0 wersją stabilną pozostaje v0.4.7. Zgłoś, co nie działa, na <a href="{issues}">GitHubie</a>.'),
+         'Największa jak dotąd aktualizacja PanoStitch jest gotowa do testów: prostsze okno z trybami Dzień i Noc, astrometria i siatka nieba z gwiazdozbiorami, usuwanie śladów satelitów i gorących pikseli, stackowanie wąskopasmowe, Czerwona noc, nowe narzędzia do obróbki i wiersz poleceń <code>panocli</code>. <a href="{beta}">Pobierz wersję beta</a> (oznaczoną <em>Pre-release</em>); nowości są opisane <a href="#new">niżej</a>. Ostatnia stabilna wersja, v0.4.7, jest nadal na <a href="{releases}">stronie wydań</a>. Zgłoś, co nie działa, na <a href="{issues}">GitHubie</a>.'),
         ("site", "2026-12-16", "16 grudnia 2026", "Strona jest już w sieci",
          'PanoStitch ma własny dom: co potrafi, zrzuty ekranu, pobieranie dla Twojego systemu i podręcznik, w sześciu językach.'),
     ]),
@@ -836,7 +843,7 @@ def faq_html(pairs, indent="      "):
 
 def build(lang):
     t = dict(T[lang])
-    links = dict(gh=REPO, issues=REPO + "/issues", beta=f"{REPO}/releases" if BETA_LIST else f"{REPO}/releases/tag/{BETA}", changes=f"{REPO}/blob/{TAG}/CHANGELOG.md", wiki=REPO + "/wiki/FAQ")
+    links = dict(gh=REPO, issues=REPO + "/issues", beta=f"{REPO}/releases" if BETA_LIST else f"{REPO}/releases/tag/{BETA}", changes=f"{REPO}/blob/{TAG}/CHANGELOG.md", releases=f"{REPO}/releases", wiki=REPO + "/wiki/FAQ")
     for k, v in t.items():
         if k in ("faq", "new", "news"):
             continue  # pairs of plain HTML, no links to fill in
@@ -862,7 +869,7 @@ def build(lang):
         redirect=REDIRECT if lang == "en" else "",
         why_p=paras(t["why_p"]), help_p=paras(t["help_p"]), faq=faq_html(t["faq"]), new=news_html(t["new"]), news=posts_html(t["news"], links),
         win=paras(t["win"], "          "), mac=paras(t["mac"], "          "), linux=paras(t["linux"], "          "),
-        js=json.dumps(t["js"], ensure_ascii=False),
+        js=json.dumps(dict(t["js"], tag=TAG), ensure_ascii=False), tag=TAG,
     )
     # Texts that go into attributes must not break out of the quotes.
     for k in ("title", "meta_desc", "og_desc", "hero_alt", "pano_alt", "stack_alt", "post_alt", "first_alt", "tl_alt"):
